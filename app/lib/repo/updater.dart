@@ -38,7 +38,7 @@ const String kGithubOwner = 'zhuliu127';
 const String kGithubRepo = 'ASTRAL-TALE';
 
 /// 当前版本（无运行时插件时的兜底显示值）。
-const String kAppVersion = '1.15.0';
+const String kAppVersion = '1.16.0';
 
 /// 去掉 'v' 前缀并逐段比较；返回 >0 表示 a 比 b 新。
 int _compareVersions(String a, String b) {

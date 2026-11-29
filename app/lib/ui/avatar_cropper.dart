@@ -32,6 +32,7 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
   // 手势起始状态
   double _startScale = 1;
   Offset _startPos = Offset.zero;
+  Offset _startFocal = Offset.zero;
 
   @override
   void initState() {
@@ -68,33 +69,40 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
     final img = _image!;
     final w = img.width.toDouble() * scale;
     final h = img.height.toDouble() * scale;
-    final minX = _box - w;
-    final minY = _box - h;
+    // 图片比取景框大：可移动范围 [box-w, 0]；比框小：居中定死（该轴不可拖）。
+    double clampAxis(double v, double content, double box) {
+      if (content <= box) return (box - content) / 2; // 居中
+      return v.clamp(box - content, 0.0);
+    }
     return Offset(
-      p.dx.clamp(minX, 0.0),
-      p.dy.clamp(minY, 0.0),
+      clampAxis(p.dx, w, _box),
+      clampAxis(p.dy, h, _box),
     );
   }
 
   void _onScaleStart(ScaleStartDetails d) {
     _startScale = _scale;
     _startPos = _pos;
+    // 记录手势起点（取景框局部坐标），用于以手指为锚缩放
+    _startFocal = d.localFocalPoint;
   }
 
   void _onScaleUpdate(ScaleUpdateDetails d) {
     if (_image == null) return;
-    // 缩放
+    // 缩放：相对手势起始的累计缩放
     var newScale = _startScale * d.scale;
     final maxScale = _baseScale * 5;
     if (newScale < _baseScale) newScale = _baseScale;
     if (newScale > maxScale) newScale = maxScale;
-    // 以取景框中心为锚做缩放
-    final cx = _box / 2;
-    final cy = _box / 2;
-    final scaleRatio = newScale / _startScale;
+    final scaleRatio = _startScale == 0 ? 1.0 : newScale / _startScale;
+    // 以手势起点为锚缩放，再把手指的总体位移叠加进来（d.focalPoint 是当前焦点绝对位置，
+    // 用它与起点之差得到累计平移，避免只吃单帧 delta 导致位置不累积）。
+    final focalNow = d.localFocalPoint;
+    final anchorDx = _startFocal.dx;
+    final anchorDy = _startFocal.dy;
     var newPos = Offset(
-      cx - (cx - _startPos.dx) * scaleRatio + d.focalPointDelta.dx,
-      cy - (cy - _startPos.dy) * scaleRatio + d.focalPointDelta.dy,
+      anchorDx - (anchorDx - _startPos.dx) * scaleRatio + (focalNow.dx - anchorDx),
+      anchorDy - (anchorDy - _startPos.dy) * scaleRatio + (focalNow.dy - anchorDy),
     );
     newPos = _clampPos(newPos, newScale);
     setState(() {
