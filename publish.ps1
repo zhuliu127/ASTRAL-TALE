@@ -100,8 +100,12 @@ try {
   $release = Invoke-RestMethod -Uri "$api/releases/tags/$tag" -Headers $headers -Method Get
   Log "Release 已存在 (id=$($release.id))"
 } catch {
-  $body = @{ tag_name = $tag; target_commitish = 'main'; name = "星命物语 $tag"; body = "星命物语 $tag`n`n$Message"; draft = $false; prerelease = $false } | ConvertTo-Json
-  $release = Invoke-RestMethod -Uri "$api/releases" -Headers $headers -Method Post -Body $body -ContentType 'application/json'
+  $relObj = @{ tag_name = $tag; target_commitish = 'main'; name = "星命物语 $tag"; body = "星命物语 $tag`n`n$Message"; draft = $false; prerelease = $false }
+  $json = $relObj | ConvertTo-Json
+  # PowerShell 5.1 的 Invoke-RestMethod -Body <string> 会用 ASCII/Latin-1 编码导致中文变问号，
+  # 必须显式转成 UTF-8 字节数组发送。
+  $jsonBytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+  $release = Invoke-RestMethod -Uri "$api/releases" -Headers $headers -Method Post -Body $jsonBytes -ContentType 'application/json; charset=utf-8'
   Log "已创建 Release (id=$($release.id))"
 }
 $uploadBase = "https://uploads.github.com/repos/$Repo/releases/$($release.id)/assets"
