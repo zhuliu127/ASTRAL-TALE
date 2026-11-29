@@ -58,15 +58,10 @@ class SkillTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 if (c.skills.isEmpty)
-                   Padding(
-                    padding: EdgeInsets.only(top: 40),
-                    child: Center(
-                      child: Text(
-                        '还没有技能\n点右下角添加',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: kMuted),
-                      ),
-                    ),
+                   const EmptyArt(
+                    asset: 'assets/textures/empty_spellbook.png',
+                    text: '还没有技能\n点右下角添加',
+                    padding: EdgeInsets.only(top: 32, bottom: 12),
                   ),
                 for (final s in c.skills) ...[
                   _skillCard(context, app, c, s),

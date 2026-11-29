@@ -824,8 +824,12 @@ class PaneTitle extends StatelessWidget {
     final c = color ?? kGold;
     return Row(
       children: [
-        _diamond(c, 4.5),
-        const SizedBox(width: 7),
+        SizedBox(
+          width: 17,
+          height: 17,
+          child: CustomPaint(painter: _FlourishPainter(c)),
+        ),
+        const SizedBox(width: 6),
         Text(
           text,
           style: displayStyle(12.5, color: c, letterSpacing: 2.2),
@@ -833,13 +837,23 @@ class PaneTitle extends StatelessWidget {
         if (rule) ...[
           const SizedBox(width: 9),
           Expanded(
-            child: Container(
-              height: 0.8,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [kHairline, kHairline.withValues(alpha: 0)],
+            child: Stack(
+              alignment: Alignment.centerRight,
+              children: [
+                Container(
+                  height: 0.8,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [kHairline, kHairline.withValues(alpha: 0)],
+                    ),
+                  ),
                 ),
-              ),
+                // 线尾的小菱形收束，营造古籍花线感
+                Transform.translate(
+                  offset: const Offset(2, 0),
+                  child: _diamond(c.withValues(alpha: 0.75), 3.4),
+                ),
+              ],
             ),
           ),
         ],
@@ -850,6 +864,56 @@ class PaneTitle extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 标题前的烫金花体纹样：一枚菱形主珠 + 两侧对称卷叶钩，古籍边框风。
+class _FlourishPainter extends CustomPainter {
+  final Color color;
+  _FlourishPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final cx = w / 2, cy = h / 2;
+    final p = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.15
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    // 中央菱形主珠（实心小菱形）
+    final dia = Path()
+      ..moveTo(cx, cy - 3.1)
+      ..lineTo(cx + 3.1, cy)
+      ..lineTo(cx, cy + 3.1)
+      ..lineTo(cx - 3.1, cy)
+      ..close();
+    canvas.drawPath(
+        dia, Paint()..color = color..style = PaintingStyle.fill);
+    canvas.drawPath(dia, p);
+
+    // 左右对称卷叶钩
+    for (final dir in [-1.0, 1.0]) {
+      final hook = Path()
+        ..moveTo(cx + dir * 3.6, cy)
+        ..cubicTo(
+          cx + dir * (w * 0.30), cy - h * 0.26,
+          cx + dir * (w * 0.46), cy + h * 0.10,
+          cx + dir * (w * 0.46), cy - h * 0.02,
+        );
+      canvas.drawPath(hook, p);
+      // 钩尖的小卷
+      canvas.drawCircle(
+        Offset(cx + dir * (w * 0.46), cy - h * 0.02),
+        1.15,
+        p,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _FlourishPainter old) => old.color != color;
 }
 
 Widget _diamond(Color color, double size) {
@@ -864,6 +928,59 @@ Widget _diamond(Color color, double size) {
       ),
     ),
   );
+}
+
+/* ── 空状态插画 ───────────────────────────────────────── */
+
+/// 空状态：AI 生成的水彩奇幻小插画 + 提示文字。
+/// 插画为透明底资源，暗色下略提亮、亮色下略加深，保证两种主题都可读。
+class EmptyArt extends StatelessWidget {
+  final String asset; // 资源路径，如 'assets/textures/empty_scroll.png'
+  final String text;
+  final double size;
+  final EdgeInsets padding;
+
+  const EmptyArt({
+    super.key,
+    required this.asset,
+    required this.text,
+    this.size = 118,
+    this.padding = const EdgeInsets.only(top: 28, bottom: 18),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: padding,
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Opacity(
+              opacity: isDarkMode ? 0.92 : 0.82,
+              child: Image.asset(
+                asset,
+                width: isDarkMode ? size : size * 0.94,
+                height: isDarkMode ? size : size * 0.94,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.medium,
+              ),
+            ),
+            SizedBox(height: isDarkMode ? 14 : 12),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.55,
+                color: isDarkMode ? kMuted : kFaint,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /* ── 计量条 ───────────────────────────────────────────── */
@@ -1045,10 +1162,194 @@ class FantasyNavBar extends StatelessWidget {
 }
 
 class NavSpec {
-  final IconData icon;
-  final IconData activeIcon;
+  final NavGlyph glyph;
   final String label;
-  const NavSpec(this.icon, this.activeIcon, this.label);
+  const NavSpec(this.glyph, this.label);
+}
+
+/// 底部导航图标：统一暗金线描风格，用矢量手绘（CustomPainter）而非系统 Material 图标，
+/// 选中态加粗发亮、未选中态细描淡色。属"简单图形"，保持矢量、不 blur。
+enum NavGlyph { panel, data, log, roster, settings }
+
+class NavGlyphIcon extends StatelessWidget {
+  final NavGlyph glyph;
+  final bool selected;
+  final double size;
+  const NavGlyphIcon({
+    super.key,
+    required this.glyph,
+    required this.selected,
+    this.size = 24,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? kGoldBright : kFaint;
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _NavGlyphPainter(
+          glyph: glyph,
+          color: color,
+          selected: selected,
+        ),
+      ),
+    );
+  }
+}
+
+class _NavGlyphPainter extends CustomPainter {
+  final NavGlyph glyph;
+  final Color color;
+  final bool selected;
+  _NavGlyphPainter({
+    required this.glyph,
+    required this.color,
+    required this.selected,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 以 24x24 设计坐标系绘制，按 size 等比缩放，保证任意密度清晰
+    final s = size.width / 24.0;
+    canvas.save();
+    canvas.scale(s, s);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = selected ? 1.9 : 1.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()
+      ..color = color.withValues(alpha: selected ? 0.20 : 0.10)
+      ..style = PaintingStyle.fill;
+
+    switch (glyph) {
+      case NavGlyph.panel:
+        _shield(canvas, stroke, fill);
+        break;
+      case NavGlyph.data:
+        _book(canvas, stroke, fill);
+        break;
+      case NavGlyph.log:
+        _scroll(canvas, stroke, fill);
+        break;
+      case NavGlyph.roster:
+        _crest(canvas, stroke, fill);
+        break;
+      case NavGlyph.settings:
+        _gear(canvas, stroke, fill);
+        break;
+    }
+    canvas.restore();
+  }
+
+  // 面板：盾牌 + 中心星芒
+  void _shield(Canvas canvas, Paint stroke, Paint fill) {
+    final shield = Path()
+      ..moveTo(12, 3.2)
+      ..lineTo(19.2, 6)
+      ..cubicTo(19.2, 13.2, 16.4, 18.2, 12, 20.8)
+      ..cubicTo(7.6, 18.2, 4.8, 13.2, 4.8, 6)
+      ..close();
+    canvas.drawPath(shield, fill);
+    canvas.drawPath(shield, stroke);
+    // 中心星
+    final star = Path();
+    final cx = 12.0, cy = 10.6, r = 2.5;
+    for (var i = 0; i < 8; i++) {
+      final ang = i * math.pi / 4;
+      final rr = i.isEven ? r : r * 0.42;
+      final x = cx + math.cos(ang) * rr;
+      final y = cy + math.sin(ang) * rr;
+      if (i == 0) {
+        star.moveTo(x, y);
+      } else {
+        star.lineTo(x, y);
+      }
+    }
+    star.close();
+    canvas.drawPath(star, stroke);
+  }
+
+  // 资料：摊开的书
+  void _book(Canvas canvas, Paint stroke, Paint fill) {
+    final book = Path()
+      ..moveTo(12, 6.2)
+      ..cubicTo(9.8, 4.8, 6.4, 4.6, 3.6, 5.6)
+      ..lineTo(3.6, 18.4)
+      ..cubicTo(6.4, 17.4, 9.8, 17.6, 12, 19)
+      ..cubicTo(14.2, 17.6, 17.6, 17.4, 20.4, 18.4)
+      ..lineTo(20.4, 5.6)
+      ..cubicTo(17.6, 4.6, 14.2, 4.8, 12, 6.2)
+      ..close();
+    canvas.drawPath(book, fill);
+    canvas.drawPath(book, stroke);
+    canvas.drawLine(const Offset(12, 6.2), const Offset(12, 19), stroke);
+  }
+
+  // 记录：卷轴
+  void _scroll(Canvas canvas, Paint stroke, Paint fill) {
+    final body = Path()
+      ..moveTo(7.2, 6)
+      ..lineTo(16.8, 6)
+      ..cubicTo(18.4, 6, 19.4, 7, 19.4, 8.4)
+      ..lineTo(19.4, 16.4)
+      ..cubicTo(19.4, 17.8, 18.4, 18.8, 16.8, 18.8)
+      ..lineTo(7.2, 18.8)
+      ..cubicTo(5.6, 18.8, 4.6, 17.8, 4.6, 16.4)
+      ..lineTo(4.6, 8.4)
+      ..cubicTo(4.6, 7, 5.6, 6, 7.2, 6)
+      ..close();
+    canvas.drawPath(body, fill);
+    canvas.drawPath(body, stroke);
+    // 卷轴上下卷边
+    canvas.drawLine(const Offset(6.4, 9.6), const Offset(17.6, 9.6), stroke);
+    canvas.drawLine(const Offset(6.4, 13.2), const Offset(15.4, 13.2), stroke);
+    canvas.drawLine(const Offset(6.4, 15.6), const Offset(17.6, 15.6), stroke);
+  }
+
+  // 角色：纹章/人形徽记
+  void _crest(Canvas canvas, Paint stroke, Paint fill) {
+    // 头部
+    canvas.drawCircle(const Offset(12, 8.2), 3.0, stroke);
+    canvas.drawCircle(
+        const Offset(12, 8.2), 3.0, Paint()..color = color.withValues(alpha: selected ? 0.18 : 0.09)..style = PaintingStyle.fill);
+    // 肩身
+    final body = Path()
+      ..moveTo(5.6, 19.4)
+      ..cubicTo(5.6, 15.4, 8.4, 13.2, 12, 13.2)
+      ..cubicTo(15.6, 13.2, 18.4, 15.4, 18.4, 19.4);
+    canvas.drawPath(body, stroke);
+  }
+
+  // 设置：齿轮
+  void _gear(Canvas canvas, Paint stroke, Paint fill) {
+    const cx = 12.0, cy = 12.0;
+    const outer = 8.4, inner = 6.2;
+    const teeth = 8;
+    final gear = Path();
+    for (var i = 0; i < teeth * 2; i++) {
+      final ang = i * math.pi / teeth;
+      final r = i.isEven ? outer : inner;
+      final x = cx + math.cos(ang) * r;
+      final y = cy + math.sin(ang) * r;
+      if (i == 0) {
+        gear.moveTo(x, y);
+      } else {
+        gear.lineTo(x, y);
+      }
+    }
+    gear.close();
+    canvas.drawPath(gear, fill);
+    canvas.drawPath(gear, stroke);
+    canvas.drawCircle(const Offset(cx, cy), 3.0, stroke);
+  }
+
+  @override
+  bool shouldRepaint(covariant _NavGlyphPainter old) =>
+      old.glyph != glyph || old.color != color || old.selected != selected;
 }
 
 class _NavItem extends StatelessWidget {
@@ -1089,7 +1390,7 @@ class _NavItem extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 5),
-          Icon(selected ? spec.activeIcon : spec.icon, size: 21, color: color),
+          NavGlyphIcon(glyph: spec.glyph, selected: selected, size: 23),
           const SizedBox(height: 2),
           Text(
             spec.label,

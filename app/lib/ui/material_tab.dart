@@ -59,14 +59,10 @@ class MaterialTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 if (c.materials.isEmpty)
-                   Padding(
-                    padding: EdgeInsets.only(top: 40),
-                    child: Center(
-                      child: Text(
-                        '背包空空的',
-                        style: TextStyle(fontSize: 13, color: kMuted),
-                      ),
-                    ),
+                   const EmptyArt(
+                    asset: 'assets/textures/empty_satchel.png',
+                    text: '背包空空的\n点右下角添加素材',
+                    padding: EdgeInsets.only(top: 32, bottom: 12),
                   ),
                 for (final m in c.materials) ...[
                   _row(context, app, c, m),

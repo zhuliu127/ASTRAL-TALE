@@ -24,8 +24,9 @@ class BattlePage extends StatelessWidget {
       builder: (context, _) {
         final c = app.current;
         if (c == null) {
-          return  Center(
-            child: Text('还没有角色卡', style: TextStyle(color: kMuted)),
+          return const EmptyArt(
+            asset: 'assets/textures/empty_astrolabe.png',
+            text: '还没有角色卡\n去「角色」页新建一位冒险者',
           );
         }
         final d = derive(c);

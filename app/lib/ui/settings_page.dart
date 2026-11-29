@@ -348,7 +348,7 @@ class _ThemeOption extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              height: 50,
+              height: 54,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -357,34 +357,80 @@ class _ThemeOption extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: accent.withValues(alpha: 0.38),
-                  width: 0.8,
+                  color: accent.withValues(alpha: 0.45),
+                  width: 0.9,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: accent.withValues(alpha: 0.18),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               child: Stack(
                 children: [
-                  // 左上金角
+                  // 左侧书脊高光，做出拟物书脊/卡牌立体感
                   Positioned(
-                    left: 6,
-                    top: 6,
-                    child: SizedBox(
-                      width: 8,
-                      height: 8,
-                      child: CustomPaint(
-                        painter: _MiniCorner(accent.withValues(alpha: 0.8)),
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: 7,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.horizontal(
+                            left: Radius.circular(8)),
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            Colors.white.withValues(alpha: 0.10),
+                            Colors.black.withValues(alpha: 0.14),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                  // 悬浮天体符号（月亮/太阳）霓虹微光
+                  Positioned(
+                    right: 8,
+                    top: 7,
+                    child: Icon(icon, size: 15, color: accent.withValues(alpha: 0.9)),
+                  ),
+                  // 四角金饰
+                  for (final pos in const [
+                    Alignment.topLeft,
+                    Alignment.topRight,
+                    Alignment.bottomLeft,
+                    Alignment.bottomRight,
+                  ])
+                    Align(
+                      alignment: pos,
+                      child: Padding(
+                        padding: const EdgeInsets.all(5),
+                        child: SizedBox(
+                          width: 7,
+                          height: 7,
+                          child: CustomPaint(
+                            painter: _CornerTick(
+                                accent.withValues(alpha: 0.85), pos),
+                          ),
+                        ),
+                      ),
+                    ),
                   Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _bar(barA, 38),
-                        const SizedBox(height: 3),
-                        _bar(barB, 30),
-                        const SizedBox(height: 3),
-                        _bar(accent, 20),
-                      ],
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _bar(barA, 42),
+                          const SizedBox(height: 3.5),
+                          _bar(barB, 34),
+                          const SizedBox(height: 3.5),
+                          _bar(accent, 22),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -429,25 +475,36 @@ class _ThemeOption extends StatelessWidget {
   }
 }
 
-class _MiniCorner extends CustomPainter {
+class _CornerTick extends CustomPainter {
   final Color color;
-  _MiniCorner(this.color);
+  final Alignment corner;
+  _CornerTick(this.color, this.corner);
 
   @override
   void paint(Canvas canvas, Size size) {
     final p = Paint()
       ..color = color
       ..strokeWidth = 1.2
-      ..style = PaintingStyle.stroke;
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final w = size.width, h = size.height;
+    // 依所在角画 L 形金饰，朝向内部
+    final left = corner.x < 0;
+    final top = corner.y < 0;
+    final x = left ? 0.0 : w;
+    final y = top ? 0.0 : h;
+    final dx = left ? w : -w;
+    final dy = top ? h : -h;
     canvas.drawPath(
       Path()
-        ..moveTo(0, size.height)
-        ..lineTo(0, 0)
-        ..lineTo(size.width, 0),
+        ..moveTo(x, y + dy)
+        ..lineTo(x, y)
+        ..lineTo(x + dx, y),
       p,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _MiniCorner old) => old.color != color;
+  bool shouldRepaint(covariant _CornerTick old) =>
+      old.color != color || old.corner != corner;
 }

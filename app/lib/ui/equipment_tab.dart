@@ -17,7 +17,12 @@ class EquipmentTab extends StatelessWidget {
       animation: app,
       builder: (context, _) {
         final c = app.current;
-        if (c == null) return const Center(child: Text('还没有角色卡'));
+        if (c == null) {
+          return const EmptyArt(
+            asset: 'assets/textures/empty_astrolabe.png',
+            text: '还没有角色卡\n去「角色」页新建一位冒险者',
+          );
+        }
         final d = derive(c);
         return ListView(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),

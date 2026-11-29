@@ -19,11 +19,11 @@ class _RootPageState extends State<RootPage> {
   int _index = 0;
 
   static const _navs = [
-    NavSpec(Icons.shield_outlined, Icons.shield, '面板'),
-    NavSpec(Icons.auto_stories_outlined, Icons.auto_stories, '资料'),
-    NavSpec(Icons.receipt_long_outlined, Icons.receipt_long, '记录'),
-    NavSpec(Icons.groups_outlined, Icons.groups, '角色'),
-    NavSpec(Icons.settings_outlined, Icons.settings, '设置'),
+    NavSpec(NavGlyph.panel, '面板'),
+    NavSpec(NavGlyph.data, '资料'),
+    NavSpec(NavGlyph.log, '记录'),
+    NavSpec(NavGlyph.roster, '角色'),
+    NavSpec(NavGlyph.settings, '设置'),
   ];
 
   @override
