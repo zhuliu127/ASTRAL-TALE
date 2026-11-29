@@ -575,11 +575,41 @@ class AstralBackdrop extends StatelessWidget {
         ),
         Positioned.fill(
           child: RepaintBoundary(
+            child: _AtmosphereTexture(dark: p.dark),
+          ),
+        ),
+        Positioned.fill(
+          child: RepaintBoundary(
             child: CustomPaint(painter: _StarFieldPainter(p)),
           ),
         ),
         child,
       ],
+    );
+  }
+}
+
+/// 氛围纹理叠加层：随主题切换，用 AI 生成的无缝水彩纹理，
+/// 以低透明度平铺（ImageRepeat）铺满，不拉伸、不变形。
+class _AtmosphereTexture extends StatelessWidget {
+  final bool dark;
+  const _AtmosphereTexture({required this.dark});
+
+  @override
+  Widget build(BuildContext context) {
+    // 暗色星云本身明亮鲜艳，需更低透明度以免压过前景；
+    // 亮色羊皮纸纹理细腻柔和，可稍高一点保留纸感。
+    final double opacity = dark ? 0.24 : 0.34;
+    return IgnorePointer(
+      child: Opacity(
+        opacity: opacity,
+        child: Image.asset(
+          dark ? 'assets/textures/dark.png' : 'assets/textures/light.png',
+          repeat: ImageRepeat.repeat,
+          fit: BoxFit.none,
+          filterQuality: FilterQuality.medium,
+        ),
+      ),
     );
   }
 }

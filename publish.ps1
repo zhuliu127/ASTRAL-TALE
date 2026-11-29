@@ -1,6 +1,6 @@
-﻿# publish.ps1 — 星命物语 一键发布脚本
+﻿# publish.ps1 — 星命物语 一键发布脚本（默认只构建并上传 arm64 APK）
 # 用法:
-#   .\publish.ps1 -Message "更新说明"                  # 源码提交+推送，并构建+上传 APK 到 Release
+#   .\publish.ps1 -Message "更新说明"                  # 源码提交+推送，并构建+上传 arm64 APK 到 Release
 #   .\publish.ps1 -Message "更新说明" -SkipBuild        # 只提交推送源码，不构建 APK
 #   .\publish.ps1 -Message "更新说明" -Version "1.13.0" # 指定版本号（会同步写入 pubspec.yaml 并打 tag）
 #
@@ -83,12 +83,11 @@ if (-not $SkipBuild) {
 set -e
 source /d/dev/env.sh
 cd '$($AppDir -replace '\\','/')'
-flutter build apk --release --split-per-abi
-flutter build apk --release
+flutter build apk --release --target-platform android-arm64 --split-per-abi
 "@
   $gitBash = 'C:\Program Files\Git\bin\bash.exe'
   & $gitBash -lc $buildCmd
-  if (-not (Test-Path $universal)) { throw "未找到通用 APK: $universal" }
+  if (-not (Test-Path $arm64)) { throw "未找到 arm64 APK: $arm64" }
   Log "构建完成"
 } else {
   Log "跳过构建"
@@ -109,8 +108,7 @@ $uploadBase = "https://uploads.github.com/repos/$Repo/releases/$($release.id)/as
 
 # ---------- 5. 上传 APK ----------
 $assetsToUpload = @()
-if (Test-Path $universal) { $assetsToUpload += @{ path = $universal; name = "xingmingwuyu-$tag.apk" } }
-if (Test-Path $arm64)     { $assetsToUpload += @{ path = $arm64;     name = "xingmingwuyu-$tag-arm64.apk" } }
+if (Test-Path $arm64) { $assetsToUpload += @{ path = $arm64; name = "xingmingwuyu-$tag-arm64.apk" } }
 
 foreach ($a in $assetsToUpload) {
   # 删除同名旧资源（同一版本重传时避免冲突）
