@@ -50,15 +50,28 @@ $tag = "v$curVersion"
 
 # ---------- 2. 提交并推送源码 ----------
 Log "提交源码..."
-git add -A
-$changed = git status --porcelain
-if ([string]::IsNullOrWhiteSpace($changed)) {
+# git 会向 stderr 打进度信息；$ErrorActionPreference='Stop' 会误判为终止错误。
+# 用临时调低偏好 + 忽略退出码的方式调用，仅用退出码判断成败。
+function Invoke-Git {
+  param([string[]]$GitArgs)
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $out = & git @GitArgs 2>&1 | Out-String
+  $code = $LASTEXITCODE
+  $ErrorActionPreference = $prev
+  return @{ Output = $out; Code = $code }
+}
+Invoke-Git @('add','-A') | Out-Null
+$st = Invoke-Git @('status','--porcelain')
+if ([string]::IsNullOrWhiteSpace($st.Output)) {
   Log "没有源码变更，跳过提交"
 } else {
-  git -c core.autocrlf=false commit -m $Message | Out-Null
+  $c = Invoke-Git @('-c','core.autocrlf=false','commit','-m',$Message)
+  if ($c.Code -ne 0) { throw "git commit 失败: $($c.Output)" }
   Log "已提交: $Message"
 }
-git push origin main 2>&1 | Out-Null
+$push = Invoke-Git @('push','origin','main')
+if ($push.Code -ne 0) { throw "git push 失败: $($push.Output)" }
 Log "源码已推送到 origin/main"
 
 # ---------- 3. 构建 APK ----------
