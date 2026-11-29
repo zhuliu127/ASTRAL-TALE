@@ -5,7 +5,7 @@
 #   .\publish.ps1 -Message "更新说明" -Version "1.13.0" # 指定版本号（会同步写入 pubspec.yaml 并打 tag）
 #
 # 环境变量（必需）: GH_TOKEN — GitHub 个人访问令牌
-# 环境变量（可选）: GH_REPO  默认 zhuliu127/xingmingwuyu
+# 环境变量（可选）: GH_REPO  默认 zhuliu127/ASTRAL-TALE
 param(
   [Parameter(Mandatory=$true)][string]$Message,
   [string]$Version = "",
@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 
 $Root      = 'D:\WorkBuddy\WorkBuddy\2026-11-08-09-22-32'
 $AppDir    = Join-Path $Root 'app'
-$Repo      = if ($env:GH_REPO) { $env:GH_REPO } else { 'zhuliu127/xingmingwuyu' }
+$Repo      = if ($env:GH_REPO) { $env:GH_REPO } else { 'zhuliu127/ASTRAL-TALE' }
 $Token     = $env:GH_TOKEN
 $DevEnv    = 'D:\dev\env.sh'
 

@@ -1,7 +1,7 @@
 # 发布 / 备份流程（DEPLOY）
 
 本项目的源码与 APK 自动备份到私有 GitHub 仓库：
-**https://github.com/zhuliu127/xingmingwuyu**
+**https://github.com/zhuliu127/ASTRAL-TALE**
 
 ## 长期规则
 
