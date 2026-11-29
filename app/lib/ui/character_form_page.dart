@@ -9,6 +9,8 @@ import '../rules/models.dart';
 import 'pickers.dart';
 import 'widgets.dart';
 import 'theme.dart';
+import 'avatar_cropper.dart';
+import 'dart:convert';
 
 const _attrValues = [6, 8, 10, 12];
 
@@ -34,6 +36,7 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
   late Mods _mods;
   late List<SkillEntry> _skills;
   late bool _isDefault;
+  String _avatarBase64 = '';
 
   bool get isEdit => widget.existing != null;
 
@@ -59,6 +62,7 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
     _mods = c?.mods.clone() ?? Mods();
     _skills = c?.skills.map((e) => e.clone()).toList() ?? [];
     _isDefault = c?.isDefault ?? (AppState.instance.characters.isEmpty);
+    _avatarBase64 = c?.avatarBase64 ?? '';
   }
 
   @override
@@ -109,6 +113,8 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
               children: [
                 _label('基本信息'),
                 const SizedBox(height: 8),
+                _avatarRow(),
+                const SizedBox(height: 12),
                 TextField(
                   controller: _name,
                   onChanged: (_) => setState(() {}),
@@ -657,6 +663,73 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
     );
   }
 
+  Widget _avatarRow() {
+    final hasAvatar = _avatarBase64.isNotEmpty;
+    ImageProvider? img;
+    if (hasAvatar) {
+      try {
+        img = MemoryImage(base64Decode(_avatarBase64));
+      } catch (_) {
+        img = null;
+      }
+    }
+    return Row(
+      children: [
+        Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: kBg.withValues(alpha: 0.4),
+            border: Border.all(color: kGold.withValues(alpha: 0.6), width: 1.4),
+            image: img != null
+                ? DecorationImage(image: img, fit: BoxFit.cover)
+                : null,
+          ),
+          child: img == null
+              ? Icon(Icons.person_outline, size: 30, color: kMuted)
+              : null,
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: _pickAvatar,
+                    icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
+                    label: Text(hasAvatar ? '更换头像' : '上传头像',
+                        style: const TextStyle(fontSize: 13)),
+                  ),
+                  if (hasAvatar) ...[
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: () => setState(() => _avatarBase64 = ''),
+                      child: Text('移除',
+                          style: TextStyle(fontSize: 12.5, color: kDanger)),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text('可选，从相册选图后裁剪为圆形头像',
+                  style: TextStyle(fontSize: 11.5, color: kFaint)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _pickAvatar() async {
+    final b64 = await pickAndCropAvatar(context);
+    if (b64 != null && mounted) {
+      setState(() => _avatarBase64 = b64);
+    }
+  }
+
   Widget _modRow(String label, int value, ValueChanged<int> onChanged) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -709,6 +782,7 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
         ..classes = _classes
         ..mods = _mods
         ..skills = _skills
+        ..avatarBase64 = _avatarBase64
         ..gold = gold;
       app.clampAll(c);
       if (_isDefault) app.setDefault(c.id);
@@ -729,6 +803,7 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
         skills: _skills,
         fateCur: 3,
         isDefault: _isDefault,
+        avatarBase64: _avatarBase64,
         attrBonus: {
           'dex': _dexBonus.text.trim(),
           'ins': _insBonus.text.trim(),

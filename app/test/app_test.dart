@@ -83,6 +83,9 @@ void main() {
     await tester.tap(find.text('新建角色（手填）'));
     await tester.pumpAndSettle();
     expect(find.text('新建角色'), findsWidgets);
+    // 头像上传区加高了表单，「总等级」下移，滚动一下再断言
+    await tester.drag(find.byType(ListView).first, const Offset(0, -260));
+    await tester.pumpAndSettle();
     expect(find.textContaining('总等级'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

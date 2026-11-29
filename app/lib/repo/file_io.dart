@@ -66,19 +66,32 @@ Future<String?> saveJsonFile({
 
 /// 弹出系统文件选择器，让用户选择一个 JSON / 文本备份文件并读取其内容。
 /// 返回文件文本（utf-8），取消或读取失败返回 null。
+///
+/// 注意：此前用 [FileType.custom] + allowedExtensions 过滤，但部分 Android
+/// 文件提供者（如某些网盘、下载管理器）把 .json 报成 application/octet-stream，
+/// 会被 MIME 过滤挡掉，导致「看不到文件」。改为 [FileType.any] 让所有文件都
+/// 可见，再按内容在应用内校验，规避该问题。
 Future<String?> pickJsonText() async {
-  final res = await FilePicker.pickFiles(
-    type: FileType.custom,
-    allowedExtensions: const ['json', 'txt'],
-  );
-  if (res.isEmpty) return null;
-  final f = res.first;
-  if (f.path != null) {
-    try {
-      return await File(f.path!).readAsString();
-    } catch (_) {
-      return null;
-    }
+  final PlatformFile? f;
+  try {
+    f = await FilePicker.pickFile(type: FileType.any);
+  } catch (_) {
+    return null;
   }
-  return null;
+  if (f == null) return null;
+  // 优先读字节（对 SAF / 云盘最稳），失败再回退 path
+  try {
+    final data = await f.readAsBytes();
+    return utf8.decode(data, allowMalformed: true);
+  } catch (_) {
+    final p = f.path;
+    if (p != null) {
+      try {
+        return await File(p).readAsString();
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
+  }
 }

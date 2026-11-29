@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
 
 import '../repo/store.dart';
 import '../rules/derive.dart';
@@ -99,6 +100,62 @@ class RosterPage extends StatelessWidget {
     );
   }
 
+  Widget _cardAvatar(Character c) {
+    ImageProvider? img;
+    if (c.avatarBase64.isNotEmpty) {
+      try {
+        img = MemoryImage(base64Decode(c.avatarBase64));
+      } catch (_) {
+        img = null;
+      }
+    }
+    return Container(
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: kBg.withValues(alpha: 0.4),
+        border: Border.all(color: kGold.withValues(alpha: 0.5), width: 1.2),
+        image: img != null ? DecorationImage(image: img, fit: BoxFit.cover) : null,
+      ),
+      child: img == null
+          ? Icon(Icons.person_outline, size: 22, color: kMuted)
+          : null,
+    );
+  }
+
+  Widget _nameRow(Character c) {
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            c.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        if (c.isDefault) ...[
+          const SizedBox(width: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: kWarnDim,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              '默认',
+              style: TextStyle(fontSize: 10, color: kWarn),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _card(BuildContext context, AppState app, Character c) {
     final d = derive(c);
     final isCurrent = app.current?.id == c.id;
@@ -136,56 +193,36 @@ class RosterPage extends StatelessWidget {
         child: Column(
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                _cardAvatar(c),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(
-                        child: Text(
-                          c.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                      _nameRow(c),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${d.rank} · ${c.element} · '
+                        '${c.classes.map((e) => '${e.name}${e.level}').join(' / ')}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11.5, color: kMuted),
                       ),
-                      if (c.isDefault) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: kWarnDim,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child:  Text(
-                            '默认',
-                            style: TextStyle(fontSize: 10, color: kWarn),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   'Lv ${d.totalLevel}',
-                  style:  TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: kAccent,
                   ),
                 ),
               ],
-            ),
-            const SizedBox(height: 4),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                '${d.rank} · ${c.element} · '
-                '${c.classes.map((e) => '${e.name}${e.level}').join(' / ')}',
-                style:  TextStyle(fontSize: 11.5, color: kMuted),
-              ),
             ),
             const SizedBox(height: 10),
             Row(

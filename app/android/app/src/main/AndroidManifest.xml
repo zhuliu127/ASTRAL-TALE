@@ -1,8 +1,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 网络：检查更新 / 下载新版 APK -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 读取相册图片（上传头像）与读取本地 JSON 备份文件。
+         Android 13+ 用 READ_MEDIA_IMAGES；旧版本用 READ_EXTERNAL_STORAGE。
+         这样在系统「应用权限」页会出现照片/存储权限项。 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
     <application
         android:label="星命物语"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

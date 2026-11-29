@@ -1,0 +1,239 @@
+import 'dart:convert';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'theme.dart';
+
+/// 头像裁剪：圆形取景，拖拽移动、双指缩放（微信/QQ 风格）。
+/// 返回裁剪好的正方形 PNG 的 base64；用户取消返回 null。
+class AvatarCropperPage extends StatefulWidget {
+  final Uint8List sourceBytes;
+  const AvatarCropperPage({super.key, required this.sourceBytes});
+
+  @override
+  State<AvatarCropperPage> createState() => _AvatarCropperPageState();
+}
+
+class _AvatarCropperPageState extends State<AvatarCropperPage> {
+  ui.Image? _image;
+  bool _ready = false;
+
+  // 取景框边长（正方形视口）
+  double _box = 0;
+  // 缩放：图片显示宽度 = 原始宽 * _scale。_baseScale 为“刚好盖满”时的缩放。
+  double _baseScale = 1;
+  double _scale = 1;
+  // 图片左上角相对取景框左上角的偏移
+  Offset _pos = Offset.zero;
+
+  // 手势起始状态
+  double _startScale = 1;
+  Offset _startPos = Offset.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _decode();
+  }
+
+  Future<void> _decode() async {
+    final codec = await ui.instantiateImageCodec(widget.sourceBytes);
+    final frame = await codec.getNextFrame();
+    if (!mounted) return;
+    setState(() {
+      _image = frame.image;
+      _ready = true;
+    });
+  }
+
+  void _initLayout(double box) {
+    final img = _image;
+    if (img == null) return;
+    _box = box;
+    final iw = img.width.toDouble();
+    final ih = img.height.toDouble();
+    _baseScale = (box / iw) > (box / ih) ? (box / iw) : (box / ih);
+    _scale = _baseScale;
+    // 居中
+    _pos = Offset(
+      (box - iw * _scale) / 2,
+      (box - ih * _scale) / 2,
+    );
+  }
+
+  Offset _clampPos(Offset p, double scale) {
+    final img = _image!;
+    final w = img.width.toDouble() * scale;
+    final h = img.height.toDouble() * scale;
+    final minX = _box - w;
+    final minY = _box - h;
+    return Offset(
+      p.dx.clamp(minX, 0.0),
+      p.dy.clamp(minY, 0.0),
+    );
+  }
+
+  void _onScaleStart(ScaleStartDetails d) {
+    _startScale = _scale;
+    _startPos = _pos;
+  }
+
+  void _onScaleUpdate(ScaleUpdateDetails d) {
+    if (_image == null) return;
+    // 缩放
+    var newScale = _startScale * d.scale;
+    final maxScale = _baseScale * 5;
+    if (newScale < _baseScale) newScale = _baseScale;
+    if (newScale > maxScale) newScale = maxScale;
+    // 以取景框中心为锚做缩放
+    final cx = _box / 2;
+    final cy = _box / 2;
+    final scaleRatio = newScale / _startScale;
+    var newPos = Offset(
+      cx - (cx - _startPos.dx) * scaleRatio + d.focalPointDelta.dx,
+      cy - (cy - _startPos.dy) * scaleRatio + d.focalPointDelta.dy,
+    );
+    newPos = _clampPos(newPos, newScale);
+    setState(() {
+      _scale = newScale;
+      _pos = newPos;
+    });
+  }
+
+  Future<void> _confirm() async {
+    final img = _image;
+    if (img == null) return;
+    const outSize = 320;
+    // 取景框（=整个视口，正方形）在源图中的位置
+    final sx = (-_pos.dx) / _scale;
+    final sy = (-_pos.dy) / _scale;
+    final sw = _box / _scale;
+    final sh = _box / _scale;
+
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final dst = Rect.fromLTWH(0, 0, outSize.toDouble(), outSize.toDouble());
+    final src = Rect.fromLTWH(sx, sy, sw, sh);
+    canvas.drawImageRect(img, src, dst, Paint()..filterQuality = FilterQuality.high);
+    final pic = recorder.endRecording();
+    final out = await pic.toImage(outSize, outSize);
+    final bd = await out.toByteData(format: ui.ImageByteFormat.png);
+    if (bd == null) return;
+    final b64 = base64Encode(bd.buffer.asUint8List());
+    if (mounted) Navigator.pop(context, b64);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        automaticallyImplyLeading: true,
+        title: const Text('裁剪头像', style: TextStyle(fontSize: 16)),
+        actions: [
+          TextButton(
+            onPressed: _ready ? _confirm : null,
+            child: Text('完成', style: TextStyle(color: kGold, fontWeight: FontWeight.w600)),
+          ),
+          const SizedBox(width: 6),
+        ],
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 12),
+              child: Text('拖动移动 · 双指缩放',
+                  style: TextStyle(color: Colors.white70, fontSize: 12.5)),
+            ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final side = (constraints.maxWidth < constraints.maxHeight
+                          ? constraints.maxWidth
+                          : constraints.maxHeight) *
+                      0.92;
+                  if (_ready && _box != side) {
+                    // 首次或尺寸变化时初始化（构建后）
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) {
+                        setState(() => _initLayout(side));
+                      }
+                    });
+                  }
+                  return Center(
+                    child: SizedBox(
+                      width: side,
+                      height: side,
+                      child: _ready && _box == side
+                          ? _buildViewport()
+                          : Center(
+                              child: CircularProgressIndicator(color: kGold),
+                            ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 18),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewport() {
+    final img = _image!;
+    return ClipOval(
+      child: GestureDetector(
+        onScaleStart: _onScaleStart,
+        onScaleUpdate: _onScaleUpdate,
+        child: Stack(
+          children: [
+            Positioned.fill(child: ColoredBox(color: Colors.black)),
+            Positioned(
+              left: _pos.dx,
+              top: _pos.dy,
+              width: img.width * _scale,
+              height: img.height * _scale,
+              child: RawImage(image: img, fit: BoxFit.fill),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 弹出相册选图 → 裁剪 → 返回 base64。取消返回 null。
+Future<String?> pickAndCropAvatar(BuildContext context) async {
+  final picker = ImagePicker();
+  final XFile? file;
+  try {
+    file = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 2000,
+      maxHeight: 2000,
+    );
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('无法打开相册：$e')),
+      );
+    }
+    return null;
+  }
+  if (file == null) return null;
+  final bytes = await file.readAsBytes();
+  if (!context.mounted) return null;
+  final b64 = await Navigator.push<String>(
+    context,
+    MaterialPageRoute(builder: (_) => AvatarCropperPage(sourceBytes: bytes)),
+  );
+  return b64;
+}

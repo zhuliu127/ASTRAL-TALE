@@ -496,6 +496,9 @@ class Character {
   /// 键为 dex/ins/mig/wil，值为表达式：纯数字如「1」(+1) 或骰子如「D2」「2D6」(额外骰)。
   Map<String, String> attrBonus;
 
+  /// 圆形头像的 base64 PNG（已裁剪为正方形，约 256px）。空字符串表示未设置。
+  String avatarBase64;
+
   Character({
     required this.id,
     required this.name,
@@ -522,6 +525,7 @@ class Character {
     List<EquipItem>? equipment,
     List<MaterialItem>? materials,
     Map<String, String>? attrBonus,
+    this.avatarBase64 = '',
   })  : mods = mods ?? Mods(),
         log = log ?? [],
         skills = skills ?? [],
@@ -553,6 +557,7 @@ class Character {
         'supplyCur': supplyCur,
         'fateCur': fateCur,
         'gold': gold,
+        'avatarBase64': avatarBase64,
         'states': states.map((e) => e.toJson()).toList(),
         'attrBuffs': attrBuffs.map((e) => e.toJson()).toList(),
         'attrBonus': attrBonus,
@@ -586,6 +591,7 @@ class Character {
         supplyCur: (j['supplyCur'] as num?)?.toInt() ?? 0,
         fateCur: (j['fateCur'] as num?)?.toInt() ?? 0,
         gold: (j['gold'] as num?)?.toInt() ?? 0,
+        avatarBase64: j['avatarBase64'] as String? ?? '',
         states: _statesFromJson(j),
         attrBuffs: ((j['attrBuffs'] as List?) ?? [])
             .map((e) => AttrBuff.fromJson(e as Map<String, dynamic>))

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../repo/store.dart';
 import '../repo/file_io.dart';
+import '../repo/updater.dart';
 import '../rules/derive.dart';
 import 'widgets.dart';
 import 'theme.dart';
@@ -157,6 +159,8 @@ class SettingsPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
+            const _UpdateSection(),
+            const SizedBox(height: 10),
             SectionCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +196,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                    Text(
-                    '版本 1.12.0 · 属性永久加成',
+                    '版本 $kAppVersion · 头像与更新检查',
                     style: TextStyle(fontSize: 11, color: kFaint),
                   ),
                 ],
@@ -507,4 +511,195 @@ class _CornerTick extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CornerTick old) =>
       old.color != color || old.corner != corner;
+}
+
+/* ── 检查更新 ─────────────────────────────────────────── */
+
+class _UpdateSection extends StatefulWidget {
+  const _UpdateSection();
+
+  @override
+  State<_UpdateSection> createState() => _UpdateSectionState();
+}
+
+class _UpdateSectionState extends State<_UpdateSection> {
+  String _currentVersion = kAppVersion;
+  bool _checking = false;
+  UpdateInfo? _info;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVersion();
+  }
+
+  Future<void> _loadVersion() async {
+    try {
+      final pkg = await PackageInfo.fromPlatform();
+      if (mounted && pkg.version.isNotEmpty) {
+        setState(() => _currentVersion = pkg.version);
+      }
+    } catch (_) {
+      // 用兜底常量
+    }
+  }
+
+  Future<void> _check() async {
+    setState(() {
+      _checking = true;
+      _error = null;
+      _info = null;
+    });
+    try {
+      final info = await checkForUpdate(_currentVersion);
+      if (mounted) {
+        setState(() {
+          _info = info;
+          _checking = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e.toString();
+          _checking = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final info = _info;
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const PaneTitle('检查更新'),
+          const SizedBox(height: 4),
+          Text(
+            '当前版本 v$_currentVersion · 从 GitHub Release 检查并下载新版',
+            style: TextStyle(fontSize: 11.5, color: kMuted),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              OutlinedButton.icon(
+                onPressed: _checking ? null : _check,
+                icon: _checking
+                    ? const SizedBox(
+                        width: 15,
+                        height: 15,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.system_update_alt_rounded, size: 18),
+                label: Text(_checking ? '检查中…' : '检查更新'),
+              ),
+              if (info != null && info.hasUpdate) ...[
+                const SizedBox(width: 8),
+                FilledButton.icon(
+                  onPressed: () => _download(info),
+                  icon: const Icon(Icons.download_rounded, size: 18),
+                  label: const Text('下载新版'),
+                ),
+              ],
+            ],
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              '检查失败：$_error\n（请确认网络可访问 GitHub）',
+              style: TextStyle(fontSize: 11.5, color: kDanger),
+            ),
+          ],
+          if (info != null) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: kBg.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: kHairline),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        info.hasUpdate
+                            ? Icons.new_releases_outlined
+                            : Icons.check_circle_outline,
+                        size: 17,
+                        color: info.hasUpdate ? kGold : kAccent,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        info.hasUpdate
+                            ? '发现新版本 v${info.latestVersion}'
+                            : '已是最新版本',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: info.hasUpdate ? kGoldBright : kAccent,
+                        ),
+                      ),
+                      const Spacer(),
+                      if (info.apkSizeText.isNotEmpty)
+                        Text(info.apkSizeText,
+                            style: TextStyle(fontSize: 11, color: kFaint)),
+                    ],
+                  ),
+                  if (info.releaseNotes.trim().isNotEmpty && info.hasUpdate) ...[
+                    const SizedBox(height: 8),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 120),
+                      child: SingleChildScrollView(
+                        child: Text(
+                          info.releaseNotes.trim(),
+                          style: TextStyle(
+                              fontSize: 11.5, height: 1.5, color: kText),
+                        ),
+                      ),
+                    ),
+                  ],
+                  if (!info.hasUpdate) ...[
+                    const SizedBox(height: 6),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(0, 30),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                      onPressed: () => openUpdateUrl(info.releasePageUrl),
+                      child: Text('查看全部版本',
+                          style: TextStyle(fontSize: 12, color: kAccent)),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Future<void> _download(UpdateInfo info) async {
+    // 优先直接下载 APK；没有 APK 资源时打开 Release 页面
+    final url = info.apkUrl ?? info.releasePageUrl;
+    final ok = await openUpdateUrl(url);
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('无法打开链接：$url')),
+      );
+    } else if (info.apkUrl != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('已用浏览器开始下载 APK，下载完成后点击安装即可'),
+        ),
+      );
+    }
+  }
 }

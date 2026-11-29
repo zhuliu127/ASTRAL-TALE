@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:convert';
 
 import '../repo/store.dart';
 import '../rules/derive.dart';
@@ -152,58 +153,8 @@ class BattlePage extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 等级徽记
-        Container(
-          width: 52,
-          height: 52,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [kPanelHiSel, kPanelLoSel],
-            ),
-            border: Border.all(color: kHairlineStrong, width: 1.1),
-            boxShadow: [
-              BoxShadow(
-                color: kGold.withValues(alpha: 0.16),
-                blurRadius: 10,
-                spreadRadius: -2,
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'Lv ${d.totalLevel}',
-                  maxLines: 1,
-                  softWrap: false,
-                  style:
-                      displayStyle(16, color: kGoldBright, letterSpacing: 0.4),
-                ),
-              ),
-              const SizedBox(height: 1),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  d.rank,
-                  maxLines: 1,
-                  softWrap: false,
-                  style:  TextStyle(
-                    fontSize: 9.5,
-                    height: 1.1,
-                    color: kMuted,
-                    letterSpacing: 1.6,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        // 头像 / 等级徽记
+        _avatarHeader(c, d),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -260,6 +211,113 @@ class BattlePage extends StatelessWidget {
           icon:  Icon(Icons.tune, size: 20, color: kGold),
         ),
       ],
+    );
+  }
+
+  Widget _avatarHeader(Character c, Derived d) {
+    // 等级徽记（无头像时的方形版本 / 有头像时作为角标）
+    Widget levelChip({double lvSize = 16, bool compact = false}) {
+      return Container(
+        padding: compact
+            ? const EdgeInsets.symmetric(horizontal: 5, vertical: 1)
+            : EdgeInsets.zero,
+        decoration: compact
+            ? BoxDecoration(
+                color: kPanelHi,
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(color: kGold.withValues(alpha: 0.7), width: 1),
+              )
+            : BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [kPanelHiSel, kPanelLoSel],
+                ),
+                border: Border.all(color: kHairlineStrong, width: 1.1),
+                boxShadow: [
+                  BoxShadow(
+                    color: kGold.withValues(alpha: 0.16),
+                    blurRadius: 10,
+                    spreadRadius: -2,
+                  ),
+                ],
+              ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'Lv ${d.totalLevel}',
+                maxLines: 1,
+                softWrap: false,
+                style: displayStyle(lvSize, color: kGoldBright, letterSpacing: 0.4),
+              ),
+            ),
+            if (!compact) const SizedBox(height: 1),
+            if (!compact)
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  d.rank,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    height: 1.1,
+                    color: kMuted,
+                    letterSpacing: 1.6,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
+    ImageProvider? img;
+    if (c.avatarBase64.isNotEmpty) {
+      try {
+        img = MemoryImage(base64Decode(c.avatarBase64));
+      } catch (_) {
+        img = null;
+      }
+    }
+    if (img == null) {
+      return SizedBox(width: 52, height: 52, child: Center(child: levelChip()));
+    }
+    // 圆形头像 + 左下角等级小角标
+    return SizedBox(
+      width: 56,
+      height: 56,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: kGold.withValues(alpha: 0.75), width: 1.6),
+              boxShadow: [
+                BoxShadow(
+                  color: kGold.withValues(alpha: 0.18),
+                  blurRadius: 10,
+                  spreadRadius: -2,
+                ),
+              ],
+              image: DecorationImage(image: img, fit: BoxFit.cover),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            bottom: 0,
+            child: levelChip(compact: true, lvSize: 10.5),
+          ),
+        ],
+      ),
     );
   }
 
