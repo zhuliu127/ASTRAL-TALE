@@ -108,7 +108,7 @@ $uploadBase = "https://uploads.github.com/repos/$Repo/releases/$($release.id)/as
 
 # ---------- 5. 上传 APK ----------
 $assetsToUpload = @()
-if (Test-Path $arm64) { $assetsToUpload += @{ path = $arm64; name = "xingmingwuyu-$tag-arm64.apk" } }
+if (Test-Path $arm64) { $assetsToUpload += @{ path = $arm64; name = "ASTRAL-TALE-$tag-arm64.apk" } }
 
 foreach ($a in $assetsToUpload) {
   # 删除同名旧资源（同一版本重传时避免冲突）

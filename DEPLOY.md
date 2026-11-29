@@ -46,6 +46,6 @@ git push origin main
 ```
 
 ## 备注
-- Release 资源文件名统一用 ASCII：`xingmingwuyu-<tag>.apk`（通用）、`xingmingwuyu-<tag>-arm64.apk`（ARM64）。
+- Release 资源文件名统一用 ASCII：`ASTRAL-TALE-<tag>-arm64.apk`（自 2026-11-29 起只用 arm64；历史 release 仍为 `xingmingwuyu-*` 名，保留不动）。
 - 源码仓库不提交 APK / build / .dart_tool（见 `.gitignore`）。
 - 构建环境：JDK17、Android SDK、Flutter 3.47.9，均在 `D:\dev`。
