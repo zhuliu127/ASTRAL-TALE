@@ -1,0 +1,1161 @@
+{
+ "schemaVersion": 4,
+ "exportedAt": "2026-11-08T19:55:58.296886",
+ "app": "FU Character Card",
+ "refillOnLevelUp": true,
+ "characters": [
+  {
+   "id": "kane-loren",
+   "name": "凯恩·洛伦",
+   "player": "TeaEgg",
+   "element": "电",
+   "isDefault": true,
+   "classes": [
+    {
+     "name": "元素使",
+     "level": 6
+    },
+    {
+     "name": "游说家",
+     "level": 1
+    },
+    {
+     "name": "浪客",
+     "level": 1
+    }
+   ],
+   "dex": 6,
+   "ins": 10,
+   "mig": 6,
+   "wil": 10,
+   "hpCur": 55,
+   "mpCur": 0,
+   "supplyCur": 8,
+   "fateCur": 4,
+   "gold": 1270,
+   "states": [
+    {
+     "id": "1794105753602235-9095",
+     "name": "眩晕",
+     "value": 0,
+     "max": 100,
+     "step": 10,
+     "autoClear": true,
+     "kind": "debuff"
+    }
+   ],
+   "attrBuffs": [],
+   "mods": {
+    "hpEquip": 0,
+    "hpClass": 5,
+    "mpEquip": 0,
+    "mpClass": 3,
+    "supplyEquip": 0,
+    "supplyClass": 0,
+    "defEquip": 0,
+    "mdefEquip": 0,
+    "initEquip": 0
+   },
+   "expInLevel": 44,
+   "expTotal": 114,
+   "log": [
+    {
+     "id": "1794123290135449-4539",
+     "at": 1794123290135,
+     "target": "gold",
+     "delta": -10,
+     "before": 650,
+     "after": 640,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794123290504093-5885",
+     "at": 1794123290504,
+     "target": "gold",
+     "delta": -10,
+     "before": 640,
+     "after": 630,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794124978047292-2450",
+     "at": 1794124978047,
+     "target": "mp",
+     "delta": -20,
+     "before": 80,
+     "after": 60,
+     "note": "雷霆击 ×1",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125258297714-5571",
+     "at": 1794125258297,
+     "target": "hp",
+     "delta": -10,
+     "before": 55,
+     "after": 45,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125258611573-3128",
+     "at": 1794125258611,
+     "target": "hp",
+     "delta": -10,
+     "before": 45,
+     "after": 35,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125259333442-2592",
+     "at": 1794125259333,
+     "target": "hp",
+     "delta": -10,
+     "before": 35,
+     "after": 25,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125260587147-6590",
+     "at": 1794125260587,
+     "target": "hp",
+     "delta": -5,
+     "before": 25,
+     "after": 20,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125261073811-4333",
+     "at": 1794125261073,
+     "target": "hp",
+     "delta": -1,
+     "before": 20,
+     "after": 19,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125270273672-4637",
+     "at": 1794125270273,
+     "target": "state",
+     "delta": 10,
+     "before": 0,
+     "after": 10,
+     "note": "眩晕",
+     "ref": "1794105753602235-9095",
+     "locked": false
+    },
+    {
+     "id": "1794125270528700-7312",
+     "at": 1794125270528,
+     "target": "state",
+     "delta": 10,
+     "before": 10,
+     "after": 20,
+     "note": "眩晕",
+     "ref": "1794105753602235-9095",
+     "locked": false
+    },
+    {
+     "id": "1794125270721037-2035",
+     "at": 1794125270721,
+     "target": "state",
+     "delta": 10,
+     "before": 20,
+     "after": 30,
+     "note": "眩晕",
+     "ref": "1794105753602235-9095",
+     "locked": false
+    },
+    {
+     "id": "1794125270934468-8425",
+     "at": 1794125270934,
+     "target": "state",
+     "delta": 10,
+     "before": 30,
+     "after": 40,
+     "note": "眩晕",
+     "ref": "1794105753602235-9095",
+     "locked": false
+    },
+    {
+     "id": "1794125271433243-9309",
+     "at": 1794125271433,
+     "target": "state",
+     "delta": 10,
+     "before": 40,
+     "after": 50,
+     "note": "眩晕",
+     "ref": "1794105753602235-9095",
+     "locked": false
+    },
+    {
+     "id": "1794125292410647-3218",
+     "at": 1794125292410,
+     "target": "state",
+     "delta": 50,
+     "before": 0,
+     "after": 50,
+     "note": "伤害降低",
+     "ref": "1794125288824227-9228",
+     "locked": false
+    },
+    {
+     "id": "1794125756895957-476",
+     "at": 1794125756895,
+     "target": "mp",
+     "delta": -30,
+     "before": 60,
+     "after": 30,
+     "note": "闪电击 ×3",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125919041785-335",
+     "at": 1794125919041,
+     "target": "hp",
+     "delta": 10,
+     "before": 19,
+     "after": 29,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125919714472-7141",
+     "at": 1794125919714,
+     "target": "hp",
+     "delta": 5,
+     "before": 29,
+     "after": 34,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125920125556-8432",
+     "at": 1794125920125,
+     "target": "hp",
+     "delta": 1,
+     "before": 34,
+     "after": 35,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125920303959-6878",
+     "at": 1794125920303,
+     "target": "hp",
+     "delta": 1,
+     "before": 35,
+     "after": 36,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794125920468423-2085",
+     "at": 1794125920468,
+     "target": "hp",
+     "delta": 1,
+     "before": 36,
+     "after": 37,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126079685538-5857",
+     "at": 1794126079685,
+     "target": "state",
+     "delta": 1,
+     "before": 0,
+     "after": 1,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126079873963-184",
+     "at": 1794126079873,
+     "target": "state",
+     "delta": 1,
+     "before": 1,
+     "after": 2,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126080062239-1636",
+     "at": 1794126080062,
+     "target": "state",
+     "delta": 1,
+     "before": 2,
+     "after": 3,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126080242541-7717",
+     "at": 1794126080242,
+     "target": "state",
+     "delta": 1,
+     "before": 3,
+     "after": 4,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126080506346-4739",
+     "at": 1794126080506,
+     "target": "state",
+     "delta": 1,
+     "before": 4,
+     "after": 5,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126301735016-9122",
+     "at": 1794126301735,
+     "target": "state",
+     "delta": 1,
+     "before": 5,
+     "after": 6,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126301930265-3526",
+     "at": 1794126301930,
+     "target": "state",
+     "delta": 1,
+     "before": 6,
+     "after": 7,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126302139022-9563",
+     "at": 1794126302139,
+     "target": "state",
+     "delta": 1,
+     "before": 7,
+     "after": 8,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126302506424-8918",
+     "at": 1794126302506,
+     "target": "state",
+     "delta": 1,
+     "before": 8,
+     "after": 9,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126302681623-9556",
+     "at": 1794126302681,
+     "target": "state",
+     "delta": 1,
+     "before": 9,
+     "after": 10,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126302876383-4370",
+     "at": 1794126302876,
+     "target": "state",
+     "delta": 1,
+     "before": 10,
+     "after": 11,
+     "note": "生灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126318652007-2041",
+     "at": 1794126318652,
+     "target": "mp",
+     "delta": -20,
+     "before": 30,
+     "after": 10,
+     "note": "雷霆击 ×1",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126390433601-3774",
+     "at": 1794126390433,
+     "target": "state",
+     "delta": -1,
+     "before": 11,
+     "after": 10,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126390635412-5997",
+     "at": 1794126390635,
+     "target": "state",
+     "delta": -1,
+     "before": 10,
+     "after": 9,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126390830486-1100",
+     "at": 1794126390830,
+     "target": "state",
+     "delta": -1,
+     "before": 9,
+     "after": 8,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126391307618-4377",
+     "at": 1794126391307,
+     "target": "state",
+     "delta": -1,
+     "before": 8,
+     "after": 7,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126391774925-5282",
+     "at": 1794126391774,
+     "target": "state",
+     "delta": -1,
+     "before": 7,
+     "after": 6,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126528866557-13",
+     "at": 1794126528866,
+     "target": "supply",
+     "delta": -3,
+     "before": 8,
+     "after": 5,
+     "note": "蓝药 −3 物资点",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126528867423-5942",
+     "at": 1794126528867,
+     "target": "mp",
+     "delta": 50,
+     "before": 10,
+     "after": 60,
+     "note": "蓝药 +50 MP",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126601829865-7744",
+     "at": 1794126601829,
+     "target": "hp",
+     "delta": 10,
+     "before": 37,
+     "after": 47,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126602094570-3",
+     "at": 1794126602094,
+     "target": "hp",
+     "delta": 8,
+     "before": 47,
+     "after": 55,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126736194489-5263",
+     "at": 1794126736194,
+     "target": "hp",
+     "delta": -10,
+     "before": 55,
+     "after": 45,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126736396664-8088",
+     "at": 1794126736396,
+     "target": "hp",
+     "delta": -10,
+     "before": 45,
+     "after": 35,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126736613569-4341",
+     "at": 1794126736613,
+     "target": "hp",
+     "delta": -10,
+     "before": 35,
+     "after": 25,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794126772026676-1282",
+     "at": 1794126772026,
+     "target": "state",
+     "delta": -1,
+     "before": 6,
+     "after": 5,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126772214771-6359",
+     "at": 1794126772214,
+     "target": "state",
+     "delta": -1,
+     "before": 5,
+     "after": 4,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126772713409-4002",
+     "at": 1794126772713,
+     "target": "state",
+     "delta": -1,
+     "before": 4,
+     "after": 3,
+     "note": "圣灵",
+     "ref": "1794126075296246-7640",
+     "locked": false
+    },
+    {
+     "id": "1794126837991435-2861",
+     "at": 1794126837991,
+     "target": "mp",
+     "delta": -20,
+     "before": 60,
+     "after": 40,
+     "note": "雷霆击 ×1",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794127108727402-7250",
+     "at": 1794127108727,
+     "target": "mp",
+     "delta": -20,
+     "before": 40,
+     "after": 20,
+     "note": "雷霆击 ×1",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794127224207583-7448",
+     "at": 1794127224207,
+     "target": "hp",
+     "delta": 10,
+     "before": 25,
+     "after": 35,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794127224381763-4978",
+     "at": 1794127224381,
+     "target": "hp",
+     "delta": 10,
+     "before": 35,
+     "after": 45,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794127224541774-5725",
+     "at": 1794127224541,
+     "target": "hp",
+     "delta": 10,
+     "before": 45,
+     "after": 55,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794127271964964-3310",
+     "at": 1794127271964,
+     "target": "mp",
+     "delta": -20,
+     "before": 20,
+     "after": 0,
+     "note": "雷霆击 ×1",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794127344891095-9169",
+     "at": 1794127344891,
+     "target": "supply",
+     "delta": -3,
+     "before": 5,
+     "after": 2,
+     "note": "蓝药 −3 物资点",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128230477478-3990",
+     "at": 1794128230477,
+     "target": "gold",
+     "delta": 100,
+     "before": 630,
+     "after": 730,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128230714051-9943",
+     "at": 1794128230714,
+     "target": "gold",
+     "delta": 100,
+     "before": 730,
+     "after": 830,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128230993198-9354",
+     "at": 1794128230993,
+     "target": "gold",
+     "delta": 100,
+     "before": 830,
+     "after": 930,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128231282663-8807",
+     "at": 1794128231282,
+     "target": "gold",
+     "delta": 100,
+     "before": 930,
+     "after": 1030,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128231608504-6563",
+     "at": 1794128231608,
+     "target": "gold",
+     "delta": 100,
+     "before": 1030,
+     "after": 1130,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128231958341-89",
+     "at": 1794128231958,
+     "target": "gold",
+     "delta": 100,
+     "before": 1130,
+     "after": 1230,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128232271568-6327",
+     "at": 1794128232271,
+     "target": "gold",
+     "delta": 100,
+     "before": 1230,
+     "after": 1330,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128388849020-4252",
+     "at": 1794128388849,
+     "target": "exp",
+     "delta": 33,
+     "before": 11,
+     "after": 44,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128769085069-2249",
+     "at": 1794128769085,
+     "target": "supply",
+     "delta": 1,
+     "before": 2,
+     "after": 3,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128769270287-40",
+     "at": 1794128769270,
+     "target": "supply",
+     "delta": 1,
+     "before": 3,
+     "after": 4,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128769421318-1061",
+     "at": 1794128769421,
+     "target": "supply",
+     "delta": 1,
+     "before": 4,
+     "after": 5,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128769590242-7856",
+     "at": 1794128769590,
+     "target": "supply",
+     "delta": 1,
+     "before": 5,
+     "after": 6,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128769737267-9634",
+     "at": 1794128769737,
+     "target": "supply",
+     "delta": 1,
+     "before": 6,
+     "after": 7,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128769890038-6225",
+     "at": 1794128769890,
+     "target": "supply",
+     "delta": 1,
+     "before": 7,
+     "after": 8,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128781363082-878",
+     "at": 1794128781363,
+     "target": "gold",
+     "delta": -10,
+     "before": 1330,
+     "after": 1320,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128781555416-9219",
+     "at": 1794128781555,
+     "target": "gold",
+     "delta": -10,
+     "before": 1320,
+     "after": 1310,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128781768480-6047",
+     "at": 1794128781768,
+     "target": "gold",
+     "delta": -10,
+     "before": 1310,
+     "after": 1300,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128782218417-8697",
+     "at": 1794128782218,
+     "target": "gold",
+     "delta": -10,
+     "before": 1300,
+     "after": 1290,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128782432031-1365",
+     "at": 1794128782432,
+     "target": "gold",
+     "delta": -10,
+     "before": 1290,
+     "after": 1280,
+     "note": "",
+     "ref": "",
+     "locked": false
+    },
+    {
+     "id": "1794128782624045-1884",
+     "at": 1794128782624,
+     "target": "gold",
+     "delta": -10,
+     "before": 1280,
+     "after": 1270,
+     "note": "",
+     "ref": "",
+     "locked": false
+    }
+   ],
+   "skills": [
+    {
+     "id": "1794108228556941-269",
+     "className": "元素使",
+     "entry": "元素魔法",
+     "entryLevel": 3,
+     "checkAttr": [
+      "ins",
+      "wil"
+     ],
+     "resistBy": "魔防",
+     "passive": "MP+",
+     "passiveValue": 5,
+     "summary": "",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0,
+     "maxLearn": 1,
+     "moves": [
+      {
+       "name": "闪电击",
+       "moveLevel": 1,
+       "cost": "10目标数",
+       "targets": "1-3",
+       "element": "雷",
+       "damage": "【高值】+15",
+       "extra": "眩晕+25",
+       "note": ""
+      },
+      {
+       "name": "雷霆击",
+       "moveLevel": 1,
+       "cost": "20",
+       "targets": "1",
+       "element": "雷",
+       "damage": "【高值】+25",
+       "extra": "无视抵抗",
+       "note": ""
+      },
+      {
+       "name": "元素屏障",
+       "moveLevel": 1,
+       "cost": "5目标数",
+       "targets": "1-3",
+       "element": "风/雷/冰/火/土",
+       "damage": "/",
+       "extra": "抵抗对应元素",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "id": "1794108228556941-663",
+     "className": "元素使",
+     "entry": "魔法炮击",
+     "entryLevel": 3,
+     "checkAttr": [
+      "ins",
+      "wil"
+     ],
+     "resistBy": "魔防",
+     "passive": "",
+     "passiveValue": 0,
+     "summary": "装备魔法类武器时，攻击性法术的施法检定 +技能等级×2",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0,
+     "maxLearn": 1,
+     "moves": []
+    },
+    {
+     "id": "1794108228556942-5761",
+     "className": "游说家",
+     "entry": "谴责",
+     "entryLevel": 1,
+     "checkAttr": [
+      "ins",
+      "wil"
+     ],
+     "resistBy": "洞察+意志",
+     "passive": "MP+",
+     "passiveValue": 5,
+     "summary": "",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0,
+     "maxLearn": 1,
+     "moves": [
+      {
+       "name": "谴责",
+       "moveLevel": 1,
+       "cost": "5",
+       "targets": "1",
+       "element": "",
+       "damage": "0",
+       "extra": "敌人失去等级×5 MP；目标眩晕或动摇；对目标伤害 +等级×5",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "id": "1794108228556942-8311",
+     "className": "浪客",
+     "entry": "窃取灵魂",
+     "entryLevel": 1,
+     "checkAttr": [
+      "dex",
+      "wil"
+     ],
+     "resistBy": "魔防",
+     "passive": "物资点+",
+     "passiveValue": 2,
+     "summary": "",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0,
+     "maxLearn": 1,
+     "moves": [
+      {
+       "name": "灵魂窃取",
+       "moveLevel": 1,
+       "cost": "",
+       "targets": "1",
+       "element": "",
+       "damage": "0",
+       "extra": "对小兵回复「等级×物资点」；对精英/大将获得灵魂宝藏（≤等级×30 金币，反派 ≤等级×50）",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "id": "1794108228556943-5663",
+     "className": "普通攻击",
+     "entry": "普通攻击",
+     "entryLevel": 0,
+     "checkAttr": [
+      "wil",
+      "wil"
+     ],
+     "resistBy": "物防",
+     "passive": "",
+     "passiveValue": 0,
+     "summary": "",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0,
+     "maxLearn": 1,
+     "moves": [
+      {
+       "name": "普通攻击",
+       "moveLevel": 0,
+       "cost": "",
+       "targets": "1",
+       "element": "暗",
+       "damage": "高值+10",
+       "extra": "附加低值+8 · 眩晕+25/+10",
+       "note": "由装备「神罚之杖」决定"
+      }
+     ]
+    }
+   ],
+   "equipment": [
+    {
+     "id": "1794108228556943-3315",
+     "slot": "双手-法杖",
+     "name": "神罚之杖（+4）",
+     "type": "武器",
+     "element": "暗",
+     "checkAttr": [
+      "wil",
+      "wil"
+     ],
+     "damage": "高值+15",
+     "traits": [
+      "附加低值+20",
+      "眩晕+25/+10"
+     ],
+     "other": "",
+     "defMod": 0,
+     "mdefMod": 0
+    },
+    {
+     "id": "1794108228556945-104",
+     "slot": "全身",
+     "name": "贤者之袍（+2）",
+     "type": "防具",
+     "element": "",
+     "checkAttr": [],
+     "damage": "",
+     "traits": [
+      "物防 = 敏捷+2",
+      "魔防 = 洞察+3"
+     ],
+     "other": "",
+     "defMod": 2,
+     "mdefMod": 3
+    }
+   ],
+   "materials": [
+    {
+     "id": "1794108228556945-8986",
+     "name": "属性素材",
+     "element": "",
+     "level": 4,
+     "part": "武器",
+     "qty": 0,
+     "tendency": "意志",
+     "type": "属性素材",
+     "value": 0
+    },
+    {
+     "id": "1794108228556945-7959",
+     "name": "属性素材",
+     "element": "",
+     "level": 3,
+     "part": "武器",
+     "qty": 0,
+     "tendency": "意志",
+     "type": "属性素材",
+     "value": 0
+    },
+    {
+     "id": "1794108228556946-7429",
+     "name": "铜",
+     "element": "",
+     "level": 1,
+     "part": "",
+     "qty": 0,
+     "tendency": "",
+     "type": "铜",
+     "value": 0
+    },
+    {
+     "id": "1794108228556946-9478",
+     "name": "卵石",
+     "element": "",
+     "level": 1,
+     "part": "",
+     "qty": 20,
+     "tendency": "",
+     "type": "",
+     "value": 0
+    },
+    {
+     "id": "1794108228556946-3505",
+     "name": "点心",
+     "element": "",
+     "level": 1,
+     "part": "",
+     "qty": 0,
+     "tendency": "",
+     "type": "",
+     "value": 0
+    },
+    {
+     "id": "1794127629219646-4105",
+     "name": "木属性材料",
+     "element": "草",
+     "level": 5,
+     "part": "防具",
+     "qty": 2,
+     "tendency": "",
+     "type": "铜",
+     "value": 0
+    },
+    {
+     "id": "1794128426619192-6232",
+     "name": "未鉴定物品",
+     "element": "",
+     "level": 1,
+     "part": "",
+     "qty": 1,
+     "tendency": "",
+     "type": "",
+     "value": 0
+    }
+   ]
+  }
+ ]
+}

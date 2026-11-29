@@ -1,0 +1,28 @@
+# ---- Flutter / Dart build artifacts ----
+# (app/.gitignore covers deeper Flutter rules; these catch the whole tree)
+.dart_tool/
+build/
+**/build/
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.symbols
+*.map.json
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- APK build outputs ----
+# Release APKs are published to GitHub Releases, not committed to source.
+# Keep only the ones the build produces under app/build; ignore loose APKs elsewhere.
+*.apk
+
+# ---- Local tooling ----
+.workbuddy/

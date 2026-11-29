@@ -1,0 +1,472 @@
+{
+ "source": "核心规则书 p188-190 / p192-193 / p208-209",
+ "classes": {
+  "元素使": [
+   {
+    "name": "巨岩",
+    "mp": "20",
+    "targets": "1",
+    "element": "土",
+    "damage": "【高值+15】",
+    "effect": "无视抵抗",
+    "attack": true
+   },
+   {
+    "name": "元素幕障",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "风/雷/冰/火/土",
+    "damage": "/",
+    "effect": "选一种伤害类型，目标获得抵抗，持续场景",
+    "attack": false
+   },
+   {
+    "name": "元素武器",
+    "mp": "10",
+    "targets": "1",
+    "element": "风/雷/冰/火/土",
+    "damage": "/",
+    "effect": "武器伤害转属性，可顺势攻击一次",
+    "attack": false
+   },
+   {
+    "name": "焰流",
+    "mp": "20",
+    "targets": "1",
+    "element": "火",
+    "damage": "【高值+25】",
+    "effect": "无视抵抗",
+    "attack": true
+   },
+   {
+    "name": "闪电击",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "雷",
+    "damage": "【高值+15】",
+    "effect": "机会：施加眩晕",
+    "attack": true
+   },
+   {
+    "name": "寒霜术",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "冰",
+    "damage": "【高值+15】",
+    "effect": "机会：施加迟缓",
+    "attack": true
+   },
+   {
+    "name": "冰山术",
+    "mp": "20",
+    "targets": "1",
+    "element": "冰",
+    "damage": "【高值+25】",
+    "effect": "无视抵抗",
+    "attack": true
+   },
+   {
+    "name": "炎弹",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "火",
+    "damage": "【高值+15】",
+    "effect": "机会：施加动摇",
+    "attack": true
+   },
+   {
+    "name": "翱翔击",
+    "mp": "10",
+    "targets": "自身",
+    "element": "风",
+    "damage": "/",
+    "effect": "近战顺势攻击；格斗/长柄/剑 +5 伤害",
+    "attack": false
+   },
+   {
+    "name": "地动",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "土",
+    "damage": "【高值+15】",
+    "effect": "机会：目标下回合少一次行动",
+    "attack": true
+   },
+   {
+    "name": "雷霆击",
+    "mp": "20",
+    "targets": "1",
+    "element": "雷",
+    "damage": "【高值+25】",
+    "effect": "无视抵抗",
+    "attack": true
+   },
+   {
+    "name": "罡风",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "风",
+    "damage": "【高值+15】",
+    "effect": "机会：飞行生物落地",
+    "attack": true
+   },
+   {
+    "name": "气旋",
+    "mp": "20",
+    "targets": "1",
+    "element": "风",
+    "damage": "【高值+25】",
+    "effect": "无视抵抗",
+    "attack": true
+   }
+  ],
+  "熵术士": [
+   {
+    "name": "加速术",
+    "mp": "20",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标回合结束可顺势攻击或施放≤10 MP 法术",
+    "attack": false
+   },
+   {
+    "name": "扭曲性状",
+    "mp": "20",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标对原本吸收/免疫的伤害视为弱点",
+    "attack": true
+   },
+   {
+    "name": "黑暗武器",
+    "mp": "5",
+    "targets": "1",
+    "element": "暗",
+    "damage": "/",
+    "effect": "武器伤害转暗系，可顺势攻击一次",
+    "attack": false
+   },
+   {
+    "name": "驱散魔法",
+    "mp": "10",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "净化目标身上的魔法效果",
+    "attack": false
+   },
+   {
+    "name": "预言术",
+    "mp": "10",
+    "targets": "自身",
+    "element": "/",
+    "damage": "/",
+    "effect": "可强制一个生物重掷两次骰子",
+    "attack": false
+   },
+   {
+    "name": "精神汲取",
+    "mp": "5",
+    "targets": "1",
+    "element": "/",
+    "damage": "高值+20（MP）",
+    "effect": "目标失去 MP，你回复其一半",
+    "attack": true
+   },
+   {
+    "name": "活力汲取",
+    "mp": "10",
+    "targets": "1",
+    "element": "暗",
+    "damage": "【高值+15】",
+    "effect": "你回复目标损失生命的一半",
+    "attack": true
+   },
+   {
+    "name": "无常命运",
+    "mp": "至多20",
+    "targets": "特殊",
+    "element": "随机",
+    "damage": "1-9+ 多种",
+    "effect": "每消耗 10 MP 掷一次意志骰，按点数结算效果",
+    "attack": false
+   },
+   {
+    "name": "镜面反射",
+    "mp": "10",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标被攻击性法术选中时反射给施法者",
+    "attack": false
+   },
+   {
+    "name": "终焉降临",
+    "mp": "15",
+    "targets": "1",
+    "element": "/",
+    "damage": "20+目标等级/2",
+    "effect": "目标直接失去生命值",
+    "attack": true
+   },
+   {
+    "name": "时空静滞",
+    "mp": "10",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标下回合少一次行动",
+    "attack": true
+   },
+   {
+    "name": "影袭",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "暗",
+    "damage": "【高值+15】",
+    "effect": "机会：施加虚弱",
+    "attack": true
+   }
+  ],
+  "御魂使": [
+   {
+    "name": "护卫灵气",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标被选为目标时视为 12 点魔防",
+    "attack": false
+   },
+   {
+    "name": "觉醒",
+    "mp": "20",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "选一项属性，骰子等级 +1（至多 d12）",
+    "attack": false
+   },
+   {
+    "name": "屏障",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标被选为目标时视为 12 点物防",
+    "attack": false
+   },
+   {
+    "name": "净化",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "/",
+    "effect": "解除全部异常状态",
+    "attack": false
+   },
+   {
+    "name": "激怒",
+    "mp": "10",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "施加激怒，且无法防御或施法",
+    "attack": true
+   },
+   {
+    "name": "幻觉",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "/",
+    "effect": "施加眩晕或动摇（二选一）",
+    "attack": true
+   },
+   {
+    "name": "治愈术",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "回复 40",
+    "effect": "20 级 50，40 级 60",
+    "attack": false
+   },
+   {
+    "name": "光耀术",
+    "mp": "10*目标数",
+    "targets": "1-3",
+    "element": "光",
+    "damage": "【高值+15】",
+    "effect": "机会：施加眩晕",
+    "attack": true
+   },
+   {
+    "name": "慈悲",
+    "mp": "20",
+    "targets": "1",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标 HP 将归零时改为剩 1 点",
+    "attack": false
+   },
+   {
+    "name": "强固",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "/",
+    "effect": "目标免疫一种指定异常状态",
+    "attack": false
+   },
+   {
+    "name": "灵魂之幕",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "暗/光/毒",
+    "damage": "/",
+    "effect": "目标获得所选伤害类型的抵抗",
+    "attack": false
+   },
+   {
+    "name": "魂能武器",
+    "mp": "5",
+    "targets": "1",
+    "element": "光",
+    "damage": "/",
+    "effect": "武器伤害转光系，可顺势攻击一次",
+    "attack": false
+   },
+   {
+    "name": "怠惰",
+    "mp": "5*目标数",
+    "targets": "1-3",
+    "element": "/",
+    "damage": "/",
+    "effect": "施加迟缓或虚弱（二选一）",
+    "attack": true
+   }
+  ],
+  "潮涌血脉": [
+   {
+    "name": "巨浪",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "召唤巨浪为仆从：从第2次攻击同一目标起，每次造成物理伤害时同时造成 10% 魔法伤害（向下取整，最低1）"
+   },
+   {
+    "name": "浪潮牵引",
+    "mp": "10+等级/回合",
+    "targets": "2",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "攻击目标变为2个，对每个目标的最终伤害降低50%，每回合额外消耗 10+等级 MP"
+   },
+   {
+    "name": "忍耐",
+    "mp": "全部MP（最低20）",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "本回合不攻击并消耗全部 MP（最低20），下回合获得额外行动轮次，该轮次对同一目标伤害+50%"
+   },
+   {
+    "name": "荆棘服装",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "魔力护甲：所有对你的攻击附带 10% 反伤"
+   },
+   {
+    "name": "潮汐",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "战斗中大成功时伤害加成为3倍（原2倍），大失败时负面效果也更重"
+   },
+   {
+    "name": "海洋斗术",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "对克制属性目标伤害加成变为 1.5+0.05×潮涌等级 倍"
+   },
+   {
+    "name": "海洋之心",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "需先有5个血脉技巧：水属性伤害降低60%并储存，连续攻击同一目标5次后释放（不吃其他加成）"
+   },
+   {
+    "name": "海洋波动",
+    "mp": "本回合消耗+5",
+    "targets": "全队",
+    "element": "水",
+    "damage": "",
+    "attack": false,
+    "effect": "回合开始时使全队攻击附带【侵蚀】1回合（侵蚀值满 25×怪物等级 后魔防降为0）"
+   },
+   {
+    "name": "暗流涌动",
+    "mp": "10",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "需先学海洋之心：可自由切换近战/远程并规避水中困难地形，每次切换消耗 10 MP"
+   },
+   {
+    "name": "水影迷踪",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "队友受到清空血条的伤害时，可立刻追加一次攻击（不吃技能加成）"
+   },
+   {
+    "name": "吸引力",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "指定一名队友为「力量之源」，其每次受击你获得【愤怒】（+2%伤害/层，最多10层，回合结束-1层）"
+   },
+   {
+    "name": "激流",
+    "mp": "",
+    "targets": "自身",
+    "element": "水",
+    "damage": "",
+    "attack": false,
+    "effect": "激流附于武器：每次近战攻击降低敌方物防1点，切换目标后消失"
+   },
+   {
+    "name": "愧朽",
+    "mp": "",
+    "targets": "自身",
+    "element": "",
+    "damage": "",
+    "attack": false,
+    "effect": "每次攻击可降低自身物防/魔防各2点，与对方最大属性对抗，胜则视为一次普通攻击（无伤害加成）"
+   }
+  ]
+ }
+}

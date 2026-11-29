@@ -1,0 +1,851 @@
+{
+ "source": "最终物语核心规则书 p176-220",
+ "classes": [
+  {
+   "name": "奥灵使",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5",
+   "skills": [
+    {
+     "name": "奥灵回响",
+     "maxLearn": 4,
+     "summary": "遣散非本回合召唤的奥灵后可执行一次施法顺势行动（消耗≤等级×5）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "奥灵疗愈",
+     "maxLearn": 2,
+     "summary": "召唤奥灵时自身恢复 等级×5 生命值",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "契约与召唤",
+     "maxLearn": 1,
+     "summary": "可与奥灵缔结契约；行动消耗 40 MP 召唤已契约奥灵",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "险境召唤",
+     "maxLearn": 6,
+     "summary": "危机状态下召唤奥灵，MP 消耗减少 等级×5",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "奥灵系仪式",
+     "maxLearn": 1,
+     "summary": "可启动奥灵系仪式，用【意志+意志】施法检定",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "拟兽使",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5；可启动仪式系仪式",
+   "skills": [
+    {
+     "name": "摄能为食",
+     "maxLearn": 5,
+     "summary": "法术造成伤害后，装备魔法/匕首/链枷武器时回复 等级×2 MP",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "野性之语",
+     "maxLearn": 1,
+     "summary": "可与野兽、怪物、植物交流",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "同源之毒",
+     "maxLearn": 1,
+     "summary": "拟兽使法术命中同物种生物时施加中毒",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "拟兽系仪式",
+     "maxLearn": 1,
+     "summary": "可启动拟兽系仪式（选择 洞察+意志 或 力量+意志）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "形意咒法",
+     "maxLearn": 10,
+     "summary": "目睹生物施法可学习其法术，最多记忆 等级+2 个",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "暗刃骑士",
+   "hp": 5,
+   "mp": 0,
+   "supply": 0,
+   "benefit": "最大生命值 +5；可装备职业限定近战武器与防具",
+   "skills": [
+    {
+     "name": "痛楚",
+     "maxLearn": 5,
+     "summary": "对羁绊敌人造成伤害后，回复 等级×2 HP 与 MP（每回合一次）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "身负黑血",
+     "maxLearn": 1,
+     "summary": "危机状态下对暗系与毒系伤害具有抵抗相性",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "黑暗之心",
+     "maxLearn": 1,
+     "summary": "进入危机状态时，可与一名生物建立憎恨羁绊（每场景一次）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "苦痛教训",
+     "maxLearn": 3,
+     "summary": "被夺走生命值后，可立即对该生物执行调查顺势行动",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "暗影击",
+     "maxLearn": 5,
+     "summary": "以力量骰换血发动顺势攻击，伤害 +等级+力量骰结果，转为暗系",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "元素使",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5；可启动仪式系仪式",
+   "skills": [
+    {
+     "name": "天灾骤降",
+     "maxLearn": 3,
+     "summary": "瞬发法术可提高 MP 消耗（≤等级×10），每 +10 消耗额外造成 5 伤害",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "元素魔法",
+     "maxLearn": 10,
+     "summary": "每习得一次，可学一个元素使法术（洞察+意志 施法）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "魔法炮击",
+     "maxLearn": 3,
+     "summary": "装备魔法武器时，攻击性法术施法检定 +等级×2",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "元素系仪式",
+     "maxLearn": 1,
+     "summary": "可启动元素系仪式，用【洞察+意志】施法检定",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "以械引咒",
+     "maxLearn": 3,
+     "summary": "用装备武器的命中算式施放攻击性法术",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "熵术士",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5；可启动仪式系仪式",
+   "skills": [
+    {
+     "name": "灵智回流",
+     "maxLearn": 5,
+     "summary": "受伤后回复 等级×2 MP",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "熵系魔法",
+     "maxLearn": 10,
+     "summary": "每习得一次，可学一个熵术士法术（洞察+意志 施法）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "幸运七",
+     "maxLearn": 1,
+     "summary": "每场景一次，可将一枚骰子结果替换为幸运数字 7",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "熵系仪式",
+     "maxLearn": 1,
+     "summary": "可启动熵系仪式，用【洞察+意志】施法检定",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "窃取时间",
+     "maxLearn": 4,
+     "summary": "消耗 MP 干涉时间：迟缓、解除、追击、换回合等",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "狂怒斗士",
+   "hp": 5,
+   "mp": 0,
+   "supply": 0,
+   "benefit": "最大生命值 +5；可装备职业限定近战武器与防具",
+   "skills": [
+    {
+     "name": "肾上腺素",
+     "maxLearn": 5,
+     "summary": "危机状态下额外造成 等级×2 伤害",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "狂暴",
+     "maxLearn": 1,
+     "summary": "格斗/匕首/链枷/投掷武器骰点相同即触发大成功",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "不屈意志",
+     "maxLearn": 4,
+     "summary": "消耗物语点时额外：回复 等级×5 HP/MP 或解除一种异常",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "挑衅",
+     "maxLearn": 5,
+     "summary": "消耗 5 MP 对单体【力量+意志】对抗，成功则激怒",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "死战不退",
+     "maxLearn": 5,
+     "summary": "防御行动时回复 等级×最高羁绊强度 的 HP，属性骰 +1 级",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "守护者",
+   "hp": 5,
+   "mp": 0,
+   "supply": 0,
+   "benefit": "最大生命值 +5；可装备职业限定防具与盾牌",
+   "skills": [
+    {
+     "name": "保镖",
+     "maxLearn": 1,
+     "summary": "为盟友掩护时，该盟友对全部伤害类型获得抵抗",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "防御精通",
+     "maxLearn": 5,
+     "summary": "装备盾牌或职业防具时，受到伤害减少 等级 点",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "双盾战士",
+     "maxLearn": 1,
+     "summary": "主手可装盾；双盾可当双手武器使用",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "铁壁",
+     "maxLearn": 5,
+     "summary": "最大生命值永久提升 等级×3",
+     "hpPerLv": 3,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "挺身守护",
+     "maxLearn": 1,
+     "summary": "可替他人承受险情（每场景一次）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "博学家",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5",
+   "skills": [
+    {
+     "name": "灵光洞见",
+     "maxLearn": 3,
+     "summary": "调查检定≥13 时，可提问 等级 个必答问题",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "集中心智",
+     "maxLearn": 5,
+     "summary": "最大精神值永久提升 等级×3；洞察+洞察 开放检定 +等级",
+     "hpPerLv": 0,
+     "mpPerLv": 3,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "知识就是力量",
+     "maxLearn": 1,
+     "summary": "命中检定可将一枚骰替换为洞察骰",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "快速评估",
+     "maxLearn": 6,
+     "summary": "冲突开始消耗 MP 揭示敌人特质或相性",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "记忆训练",
+     "maxLearn": 1,
+     "summary": "可完美回忆并重新调查一周内经历的场景",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "游说家",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5",
+   "skills": [
+    {
+     "name": "谴责",
+     "maxLearn": 6,
+     "summary": "消耗 5 MP 对敌人【洞察+意志】对抗：扣 MP、施加眩晕/动摇、增伤",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "鼓舞",
+     "maxLearn": 6,
+     "summary": "消耗 5 MP，盟友回复 等级×10 HP 并临时提升一项属性骰",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "予以信任",
+     "maxLearn": 2,
+     "summary": "队友检定后可让其重掷或提升结算值，并回复 MP",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "巧舌如簧",
+     "maxLearn": 2,
+     "summary": "命刻操作时可消耗 MP 额外填充或擦除格数",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "意外盟友",
+     "maxLearn": 1,
+     "summary": "消耗 1 物语点，让非敌对生物为你提供帮助",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "浪客",
+   "hp": 0,
+   "mp": 0,
+   "supply": 2,
+   "benefit": "最大物资点 +2",
+   "skills": [
+    {
+     "name": "阴狠手段",
+     "maxLearn": 5,
+     "summary": "单体攻击命中带异常状态的目标时，额外造成 等级+异常数 伤害",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "闪避",
+     "maxLearn": 3,
+     "summary": "未装盾牌与职业防具时，物防 +等级",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 1
+    },
+    {
+     "name": "疾速身法",
+     "maxLearn": 3,
+     "summary": "冲突开始消耗 10 MP，第一轮前获得额外攻击或顺势行动",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "后会有期",
+     "maxLearn": 1,
+     "summary": "消耗 1 物语点从场景消失，之后可再次现身",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "窃取灵魂",
+     "maxLearn": 5,
+     "summary": "对魔防【敏捷+意志】检定：小兵回物资点，精英得灵魂宝藏",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "神射手",
+   "hp": 5,
+   "mp": 0,
+   "supply": 0,
+   "benefit": "最大生命值 +5；可装备职业限定远程武器与盾牌",
+   "skills": [
+    {
+     "name": "弹幕射击",
+     "maxLearn": 1,
+     "summary": "远程攻击消耗 10 MP，获得多重攻击（2）或目标数 +1",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "干涉火力",
+     "maxLearn": 1,
+     "summary": "消耗 MP 使他人远程攻击的命中检定自动失败",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "鹰眼",
+     "maxLearn": 5,
+     "summary": "防御行动时：下次远程攻击 +等级×3 伤害，或用弓/枪追击",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "远程武器精通",
+     "maxLearn": 4,
+     "summary": "远程武器命中检定 +等级",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "威慑射击",
+     "maxLearn": 4,
+     "summary": "远程命中可不造成伤害，改为施加动摇/迟缓或扣 MP",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "御魂使",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5；可启动仪式系仪式",
+   "skills": [
+    {
+     "name": "治愈之力",
+     "maxLearn": 2,
+     "summary": "对盟友施法时可额外回复 3+等级×羁绊数 的 HP",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "御魂系仪式",
+     "maxLearn": 1,
+     "summary": "可启动御魂系仪式，用【洞察+意志】施法检定",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "灵魂魔法",
+     "maxLearn": 10,
+     "summary": "每习得一次，可学一个御魂使法术（洞察+意志 施法）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "法术支援",
+     "maxLearn": 1,
+     "summary": "对盟友施法时，可让其下一次检定获得羁绊强度修正",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "生命秘法",
+     "maxLearn": 1,
+     "summary": "MP 不足时可用 10+法术消耗 的 HP 代替支付",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "造物使",
+   "hp": 0,
+   "mp": 0,
+   "supply": 2,
+   "benefit": "最大物资点 +2；可启动工程",
+   "skills": [
+    {
+     "name": "应急用品",
+     "maxLearn": 1,
+     "summary": "危机状态下每场景一次，额外执行一次消耗物资行动",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "便携装置",
+     "maxLearn": 5,
+     "summary": "获得炼金/注魔/魔导装置的基础、进阶或顶级增益",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "药剂雨",
+     "maxLearn": 2,
+     "summary": "制作的恢复药剂可额外影响 等级 个生物（效果减半）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "秘密配方",
+     "maxLearn": 5,
+     "summary": "制作的药剂/法球恢复量 +等级×5，裂片伤害 +等级",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "先见之明",
+     "maxLearn": 5,
+     "summary": "启动工程自动支付 ≤等级×100 金币材料，每日 +等级 进度",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "旅人",
+   "hp": 0,
+   "mp": 0,
+   "supply": 2,
+   "benefit": "最大物资点 +2",
+   "skills": [
+    {
+     "name": "忠诚伙伴",
+     "maxLearn": 5,
+     "summary": "与团友共同创建一名 5 级伙伴 NPC（HP 随等级成长）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "充足补给",
+     "maxLearn": 4,
+     "summary": "每次旅行掷骰后回复 等级 点物资点",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "酒馆攀谈",
+     "maxLearn": 3,
+     "summary": "在旅店/酒馆可向 GM 提 等级 个问题",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "宝物猎人",
+     "maxLearn": 2,
+     "summary": "旅行掷骰 ≤等级+1 即可触发发现",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "见多识广",
+     "maxLearn": 1,
+     "summary": "旅行掷骰的骰子等级降低一级（至多 d6）",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "武器大师",
+   "hp": 5,
+   "mp": 0,
+   "supply": 0,
+   "benefit": "最大生命值 +5；可装备职业限定近战武器与盾牌",
+   "skills": [
+    {
+     "name": "利刃风暴",
+     "maxLearn": 1,
+     "summary": "近战攻击消耗 10 MP，获得多重攻击（2）或目标数 +1",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "碎骨",
+     "maxLearn": 4,
+     "summary": "近战命中可不造成伤害：施加眩晕/虚弱，或扣 等级×10 MP",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "破防打击",
+     "maxLearn": 3,
+     "summary": "消耗 5 MP 顺势攻击不造成伤害：摧毁盾牌/防具或增伤",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "反击",
+     "maxLearn": 1,
+     "summary": "被近战攻击且命中值为偶数时，可对攻击者顺势反击",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "近战武器精通",
+     "maxLearn": 4,
+     "summary": "近战武器命中检定 +等级",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  },
+  {
+   "name": "巡圣骑士",
+   "hp": 0,
+   "mp": 5,
+   "supply": 0,
+   "benefit": "最大精神值 +5（自定义职业·深海圣城佩尔雷诺）",
+   "skills": [
+    {
+     "name": "生生流转",
+     "maxLearn": 3,
+     "summary": "对同一目标造成近战伤害后获得1层【流转】；友方因 HP 归 0 退出战场时转为【藏锋】并额外+1层。流转：近战伤害+5%/层，换目标减1层（最大=技能等级）；藏锋：+15%/层，换目标消失。",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "雪月花",
+     "maxLearn": 5,
+     "summary": "消耗 10 MP。对同一目标按 雪→月→花 循环：雪=武器伤害+低值×等级/2 并施加【缓慢】；月=+高值×等级/2 并施加【明闪】；花=+低值+高值（视为魔法伤害），施加【垂怜】或不加状态使伤害+20%。",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    },
+    {
+     "name": "潮涌",
+     "maxLearn": 20,
+     "summary": "每 2 个潮涌等级可学 1 个「潮涌血脉技巧」（共 13 个：巨浪、浪潮牵引、忍耐…）。",
+     "hpPerLv": 0,
+     "mpPerLv": 0,
+     "supplyFlat": 0,
+     "defPerLv": 0
+    }
+   ]
+  }
+ ]
+}

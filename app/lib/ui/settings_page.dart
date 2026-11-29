@@ -1,0 +1,453 @@
+import 'package:flutter/material.dart';
+
+import '../repo/store.dart';
+import '../repo/file_io.dart';
+import '../rules/derive.dart';
+import 'widgets.dart';
+import 'theme.dart';
+import 'export_dialog.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppState.instance;
+    return AnimatedBuilder(
+      animation: app,
+      builder: (context, _) {
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 28),
+          children: [
+            Text('设置', style: displayStyle(19, letterSpacing: 1.8)),
+            const SizedBox(height: 10),
+            SectionCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const PaneTitle('外观'),
+                  const SizedBox(height: 4),
+                  Text(
+                    '星夜（暗）与羊皮纸（亮）两套配色，随时切换',
+                    style: TextStyle(fontSize: 11.5, color: kMuted),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ThemeOption(
+                          label: '星夜',
+                          sub: 'DARK',
+                          icon: Icons.nightlight_round,
+                          bg: const [Color(0xFF1B2340), Color(0xFF0B0E1A)],
+                          accent: const Color(0xFFC9A961),
+                          barA: const Color(0xFFD9544F),
+                          barB: const Color(0xFF4E8FCB),
+                          selected: app.darkMode.value,
+                          onTap: () => app.setDarkMode(true),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _ThemeOption(
+                          label: '羊皮纸',
+                          sub: 'LIGHT',
+                          icon: Icons.wb_sunny_outlined,
+                          bg: const [Color(0xFFFDF8EB), Color(0xFFEADCC2)],
+                          accent: const Color(0xFF8A6526),
+                          barA: const Color(0xFFB23732),
+                          barB: const Color(0xFF2A6291),
+                          selected: !app.darkMode.value,
+                          onTap: () => app.setDarkMode(false),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            SectionCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const PaneTitle('默认角色卡'),
+                  const SizedBox(height: 4),
+                   Text(
+                    '打开 App 直接进入该角色的战斗面板',
+                    style: TextStyle(fontSize: 11.5, color: kMuted),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final c in app.characters)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      onTap: () => app.setDefault(c.id),
+                      leading: Icon(
+                        c.isDefault
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_unchecked,
+                        size: 20,
+                        color: c.isDefault
+                            ? kAccent
+                            : kFaint,
+                      ),
+                      title: Text(
+                        c.name,
+                        style: const TextStyle(fontSize: 13.5),
+                      ),
+                      subtitle: Text(
+                        'Lv ${c.totalLevel} · ${rankForLevel(c.totalLevel)}',
+                        style: const TextStyle(fontSize: 11),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            SectionCard(
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: app.refillOnLevelUp,
+                    onChanged: (v) {
+                      app.refillOnLevelUp = v;
+                      app.touch();
+                    },
+                    title: const Text('升级后 HP / MP 回满', style: TextStyle(fontSize: 13.5)),
+                    subtitle: const Text(
+                      '关闭则只提升上限，当前值不变',
+                      style: TextStyle(fontSize: 11.5),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            SectionCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const PaneTitle('备份'),
+                  const SizedBox(height: 4),
+                   Text(
+                    '导出全部角色卡为 JSON：可复制文本，或「保存为文件」到手机（如下载目录）。导入时可直接选文件，无需复制文本',
+                    style: TextStyle(fontSize: 11.5, color: kMuted),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => _export(context, app),
+                          child: const Text('导出备份'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => _import(context, app),
+                          child: const Text('导入备份'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            SectionCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const PaneTitle('规则说明（村规）'),
+                  const SizedBox(height: 8),
+                  Text(
+                    'HP 上限 = 力量×5 + 等级修正 + 职业/装备修正\n'
+                    'MP 上限 = 意志×5 + 等级修正 + 职业/装备修正\n'
+                    '等级修正 = 5 + (等级-5)×5（5 级 +5，7 级 +15）\n'
+                    '物资点上限 = 6 + 职业修正\n'
+                    '危机值 = 上限 ÷ 2 向下取整\n'
+                    '经验表取自人物表 Sheet2：等级 5–49',
+                    style:  TextStyle(
+                      fontSize: 11.5,
+                      height: 1.7,
+                      color: kText,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                   Text(
+                    '星命物语  ASTRAL TALE',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: kText,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                   Text(
+                    '记录每一位冒险者的命运',
+                    style: TextStyle(fontSize: 11, color: kMuted),
+                  ),
+                  const SizedBox(height: 6),
+                   Text(
+                    '版本 1.12.0 · 属性永久加成',
+                    style: TextStyle(fontSize: 11, color: kFaint),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _export(BuildContext context, AppState app) {
+    showExportDialog(
+      context: context,
+      title: '导出备份',
+      jsonText: app.exportJson(),
+      copyLabel: '复制全部',
+      defaultName: '备份',
+    );
+  }
+
+  void _import(BuildContext context, AppState app) {
+    final controller = TextEditingController();
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        titlePadding: const EdgeInsets.fromLTRB(20, 16, 8, 0),
+        title: Row(
+          children: [
+            const Expanded(
+              child: Text('导入备份', style: TextStyle(fontSize: 16)),
+            ),
+            IconButton(
+              icon: const Icon(Icons.close, size: 20),
+              tooltip: '关闭',
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              onPressed: () => Navigator.pop(ctx),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '将从 JSON 恢复全部角色卡，覆盖当前数据。可粘贴文本，或从本机选择备份文件',
+              style: TextStyle(fontSize: 11.5, color: kMuted),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.folder_open_outlined, size: 17),
+                onPressed: () async {
+                  final text = await pickJsonText();
+                  if (text != null && ctx.mounted) {
+                    controller.text = text;
+                  }
+                },
+                label: const Text('从本机选择 JSON 文件'),
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: controller,
+              maxLines: 7,
+              style: const TextStyle(fontSize: 11),
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: '{"schemaVersion":5,...} 或 点击上方按钮选文件',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () {
+              final raw = controller.text.trim();
+              if (raw.isEmpty) {
+                Navigator.pop(ctx);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('请先粘贴文本或选择文件')),
+                );
+                return;
+              }
+              final n = app.importJson(raw);
+              Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(n > 0 ? '已导入 $n 张角色卡' : '导入失败，文本格式不正确'),
+                ),
+              );
+            },
+            child: const Text('导入'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/* ── 主题缩略选项 ─────────────────────────────────────── */
+
+class _ThemeOption extends StatelessWidget {
+  final String label;
+  final String sub;
+  final IconData icon;
+  final List<Color> bg;
+  final Color accent;
+  final Color barA;
+  final Color barB;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _ThemeOption({
+    required this.label,
+    required this.sub,
+    required this.icon,
+    required this.bg,
+    required this.accent,
+    required this.barA,
+    required this.barB,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 170),
+        padding: const EdgeInsets.fromLTRB(5, 5, 5, 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: selected ? kGold.withValues(alpha: 0.06) : null,
+          border: Border.all(
+            color: selected ? kGold : kHairline,
+            width: selected ? 1.4 : 0.9,
+          ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: kGold.withValues(alpha: 0.25),
+                    blurRadius: 10,
+                    spreadRadius: -2,
+                  ),
+                ]
+              : null,
+        ),
+        child: Column(
+          children: [
+            Container(
+              height: 50,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: bg,
+                ),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: accent.withValues(alpha: 0.38),
+                  width: 0.8,
+                ),
+              ),
+              child: Stack(
+                children: [
+                  // 左上金角
+                  Positioned(
+                    left: 6,
+                    top: 6,
+                    child: SizedBox(
+                      width: 8,
+                      height: 8,
+                      child: CustomPaint(
+                        painter: _MiniCorner(accent.withValues(alpha: 0.8)),
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _bar(barA, 38),
+                        const SizedBox(height: 3),
+                        _bar(barB, 30),
+                        const SizedBox(height: 3),
+                        _bar(accent, 20),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 13, color: selected ? kGold : kFaint),
+                const SizedBox(width: 4),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected ? kInkStrong : kMuted,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 1),
+            Text(
+              sub,
+              style: TextStyle(fontSize: 8, letterSpacing: 1.8, color: kFaint),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _bar(Color color, double width) {
+    return Container(
+      width: width,
+      height: 4,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(2),
+      ),
+    );
+  }
+}
+
+class _MiniCorner extends CustomPainter {
+  final Color color;
+  _MiniCorner(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, size.height)
+        ..lineTo(0, 0)
+        ..lineTo(size.width, 0),
+      p,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _MiniCorner old) => old.color != color;
+}

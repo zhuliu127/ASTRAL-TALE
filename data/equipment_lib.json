@@ -1,0 +1,119 @@
+{
+ "source": "预置装备库（可扩充）",
+ "items": [
+  {
+   "slot": "双手-法杖",
+   "name": "神罚之杖（+4）",
+   "type": "武器",
+   "element": "暗",
+   "checkAttr": [
+    "wil",
+    "wil"
+   ],
+   "damage": "高值+15",
+   "defMod": 0,
+   "mdefMod": 0,
+   "traits": [
+    "附加低值+20",
+    "眩晕+25/+10"
+   ]
+  },
+  {
+   "slot": "双手-法杖",
+   "name": "紫晶木杖",
+   "type": "武器",
+   "element": "",
+   "checkAttr": [
+    "ins",
+    "wil"
+   ],
+   "damage": "高值+10",
+   "defMod": 0,
+   "mdefMod": 0,
+   "traits": [
+    "施法检定+1"
+   ]
+  },
+  {
+   "slot": "全身",
+   "name": "贤者之袍（+2）",
+   "type": "防具",
+   "element": "",
+   "checkAttr": [],
+   "damage": "",
+   "defMod": 2,
+   "mdefMod": 3,
+   "traits": [
+    "物防=敏捷+2",
+    "魔防=洞察+3"
+   ]
+  },
+  {
+   "slot": "全身",
+   "name": "板甲衣",
+   "type": "防具",
+   "element": "",
+   "checkAttr": [],
+   "damage": "",
+   "defMod": 3,
+   "mdefMod": 0,
+   "traits": [
+    "物防+3"
+   ]
+  },
+  {
+   "slot": "头部",
+   "name": "铁盔",
+   "type": "防具",
+   "element": "",
+   "checkAttr": [],
+   "damage": "",
+   "defMod": 1,
+   "mdefMod": 0,
+   "traits": [
+    "物防+1"
+   ]
+  },
+  {
+   "slot": "单手-武器",
+   "name": "青铜剑",
+   "type": "武器",
+   "element": "",
+   "checkAttr": [
+    "dex",
+    "mig"
+   ],
+   "damage": "高值+5",
+   "defMod": 0,
+   "mdefMod": 0,
+   "traits": []
+  },
+  {
+   "slot": "副手-盾牌",
+   "name": "符文盾",
+   "type": "防具",
+   "element": "",
+   "checkAttr": [],
+   "damage": "",
+   "defMod": 2,
+   "mdefMod": 1,
+   "traits": [
+    "物防+2",
+    "魔防+1"
+   ]
+  },
+  {
+   "slot": "项链",
+   "name": "护身符",
+   "type": "首饰",
+   "element": "",
+   "checkAttr": [],
+   "damage": "",
+   "defMod": 0,
+   "mdefMod": 1,
+   "traits": [
+    "魔防+1"
+   ]
+  }
+ ]
+}

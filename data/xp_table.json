@@ -1,0 +1,505 @@
+{
+ "source": "人物表 Sheet2 (村规)",
+ "note": "expToNext = 从该等级升到下一级所需的经验（非累计）；expTotal = 从5级累计到该等级所需总经验",
+ "rankBands": [
+  {
+   "rank": "铁",
+   "from": 5,
+   "to": 7
+  },
+  {
+   "rank": "铜",
+   "from": 8,
+   "to": 10
+  },
+  {
+   "rank": "银",
+   "from": 11,
+   "to": 14
+  },
+  {
+   "rank": "金",
+   "from": 15,
+   "to": 19
+  },
+  {
+   "rank": "铂金",
+   "from": 20,
+   "to": 25
+  },
+  {
+   "rank": "钻石",
+   "from": 26,
+   "to": 30
+  },
+  {
+   "rank": "星辰大师",
+   "from": 31,
+   "to": 35
+  },
+  {
+   "rank": "领主",
+   "from": 36,
+   "to": 40
+  },
+  {
+   "rank": "王者",
+   "from": 41,
+   "to": 45
+  },
+  {
+   "rank": "世界",
+   "from": 46,
+   "to": 49
+  }
+ ],
+ "levels": [
+  {
+   "level": 5,
+   "expToNext": 10,
+   "rank": "铁"
+  },
+  {
+   "level": 6,
+   "expToNext": 20,
+   "rank": "铁"
+  },
+  {
+   "level": 7,
+   "expToNext": 40,
+   "rank": "铁"
+  },
+  {
+   "level": 8,
+   "expToNext": 80,
+   "rank": "铜"
+  },
+  {
+   "level": 9,
+   "expToNext": 150,
+   "rank": "铜"
+  },
+  {
+   "level": 10,
+   "expToNext": 200,
+   "rank": "铜"
+  },
+  {
+   "level": 11,
+   "expToNext": 400,
+   "rank": "银"
+  },
+  {
+   "level": 12,
+   "expToNext": 700,
+   "rank": "银"
+  },
+  {
+   "level": 13,
+   "expToNext": 1100,
+   "rank": "银"
+  },
+  {
+   "level": 14,
+   "expToNext": 1600,
+   "rank": "银"
+  },
+  {
+   "level": 15,
+   "expToNext": 2200,
+   "rank": "金"
+  },
+  {
+   "level": 16,
+   "expToNext": 2900,
+   "rank": "金"
+  },
+  {
+   "level": 17,
+   "expToNext": 3700,
+   "rank": "金"
+  },
+  {
+   "level": 18,
+   "expToNext": 4600,
+   "rank": "金"
+  },
+  {
+   "level": 19,
+   "expToNext": 6000,
+   "rank": "金"
+  },
+  {
+   "level": 20,
+   "expToNext": 7500,
+   "rank": "铂金"
+  },
+  {
+   "level": 21,
+   "expToNext": 9500,
+   "rank": "铂金"
+  },
+  {
+   "level": 22,
+   "expToNext": 12000,
+   "rank": "铂金"
+  },
+  {
+   "level": 23,
+   "expToNext": 15000,
+   "rank": "铂金"
+  },
+  {
+   "level": 24,
+   "expToNext": 18500,
+   "rank": "铂金"
+  },
+  {
+   "level": 25,
+   "expToNext": 22500,
+   "rank": "铂金"
+  },
+  {
+   "level": 26,
+   "expToNext": 27000,
+   "rank": "钻石"
+  },
+  {
+   "level": 27,
+   "expToNext": 32000,
+   "rank": "钻石"
+  },
+  {
+   "level": 28,
+   "expToNext": 37500,
+   "rank": "钻石"
+  },
+  {
+   "level": 29,
+   "expToNext": 43500,
+   "rank": "钻石"
+  },
+  {
+   "level": 30,
+   "expToNext": 50000,
+   "rank": "钻石"
+  },
+  {
+   "level": 31,
+   "expToNext": 60000,
+   "rank": "星辰大师"
+  },
+  {
+   "level": 32,
+   "expToNext": 75000,
+   "rank": "星辰大师"
+  },
+  {
+   "level": 33,
+   "expToNext": 90000,
+   "rank": "星辰大师"
+  },
+  {
+   "level": 34,
+   "expToNext": 110000,
+   "rank": "星辰大师"
+  },
+  {
+   "level": 35,
+   "expToNext": 135000,
+   "rank": "星辰大师"
+  },
+  {
+   "level": 36,
+   "expToNext": 165000,
+   "rank": "领主"
+  },
+  {
+   "level": 37,
+   "expToNext": 200000,
+   "rank": "领主"
+  },
+  {
+   "level": 38,
+   "expToNext": 240000,
+   "rank": "领主"
+  },
+  {
+   "level": 39,
+   "expToNext": 290000,
+   "rank": "领主"
+  },
+  {
+   "level": 40,
+   "expToNext": 350000,
+   "rank": "领主"
+  },
+  {
+   "level": 41,
+   "expToNext": 420000,
+   "rank": "王者"
+  },
+  {
+   "level": 42,
+   "expToNext": 500000,
+   "rank": "王者"
+  },
+  {
+   "level": 43,
+   "expToNext": 600000,
+   "rank": "王者"
+  },
+  {
+   "level": 44,
+   "expToNext": 720000,
+   "rank": "王者"
+  },
+  {
+   "level": 45,
+   "expToNext": 840000,
+   "rank": "王者"
+  },
+  {
+   "level": 46,
+   "expToNext": 1000000,
+   "rank": "世界"
+  },
+  {
+   "level": 47,
+   "expToNext": 1200000,
+   "rank": "世界"
+  },
+  {
+   "level": 48,
+   "expToNext": 1500000,
+   "rank": "世界"
+  },
+  {
+   "level": 49,
+   "expToNext": 2000000,
+   "rank": "世界"
+  }
+ ],
+ "expTotalByLevel": [
+  {
+   "level": 5,
+   "expTotal": 0
+  },
+  {
+   "level": 6,
+   "expTotal": 10
+  },
+  {
+   "level": 7,
+   "expTotal": 30
+  },
+  {
+   "level": 8,
+   "expTotal": 70
+  },
+  {
+   "level": 9,
+   "expTotal": 150
+  },
+  {
+   "level": 10,
+   "expTotal": 300
+  },
+  {
+   "level": 11,
+   "expTotal": 500
+  },
+  {
+   "level": 12,
+   "expTotal": 900
+  },
+  {
+   "level": 13,
+   "expTotal": 1600
+  },
+  {
+   "level": 14,
+   "expTotal": 2700
+  },
+  {
+   "level": 15,
+   "expTotal": 4300
+  },
+  {
+   "level": 16,
+   "expTotal": 6500
+  },
+  {
+   "level": 17,
+   "expTotal": 9400
+  },
+  {
+   "level": 18,
+   "expTotal": 13100
+  },
+  {
+   "level": 19,
+   "expTotal": 17700
+  },
+  {
+   "level": 20,
+   "expTotal": 23700
+  },
+  {
+   "level": 21,
+   "expTotal": 31200
+  },
+  {
+   "level": 22,
+   "expTotal": 40700
+  },
+  {
+   "level": 23,
+   "expTotal": 52700
+  },
+  {
+   "level": 24,
+   "expTotal": 67700
+  },
+  {
+   "level": 25,
+   "expTotal": 86200
+  },
+  {
+   "level": 26,
+   "expTotal": 108700
+  },
+  {
+   "level": 27,
+   "expTotal": 135700
+  },
+  {
+   "level": 28,
+   "expTotal": 167700
+  },
+  {
+   "level": 29,
+   "expTotal": 205200
+  },
+  {
+   "level": 30,
+   "expTotal": 248700
+  },
+  {
+   "level": 31,
+   "expTotal": 298700
+  },
+  {
+   "level": 32,
+   "expTotal": 358700
+  },
+  {
+   "level": 33,
+   "expTotal": 433700
+  },
+  {
+   "level": 34,
+   "expTotal": 523700
+  },
+  {
+   "level": 35,
+   "expTotal": 633700
+  },
+  {
+   "level": 36,
+   "expTotal": 768700
+  },
+  {
+   "level": 37,
+   "expTotal": 933700
+  },
+  {
+   "level": 38,
+   "expTotal": 1133700
+  },
+  {
+   "level": 39,
+   "expTotal": 1373700
+  },
+  {
+   "level": 40,
+   "expTotal": 1663700
+  },
+  {
+   "level": 41,
+   "expTotal": 2013700
+  },
+  {
+   "level": 42,
+   "expTotal": 2433700
+  },
+  {
+   "level": 43,
+   "expTotal": 2933700
+  },
+  {
+   "level": 44,
+   "expTotal": 3533700
+  },
+  {
+   "level": 45,
+   "expTotal": 4253700
+  },
+  {
+   "level": 46,
+   "expTotal": 5093700
+  },
+  {
+   "level": 47,
+   "expTotal": 6093700
+  },
+  {
+   "level": 48,
+   "expTotal": 7293700
+  },
+  {
+   "level": 49,
+   "expTotal": 8793700
+  }
+ ],
+ "生活职业": {
+  "tiers": [
+   {
+    "tier": "未入门",
+    "goldCost": 100
+   },
+   {
+    "tier": "小工",
+    "goldCost": 20000
+   },
+   {
+    "tier": "工匠",
+    "goldCost": 300000
+   },
+   {
+    "tier": "高级工匠",
+    "goldCost": 6000000
+   },
+   {
+    "tier": "大匠",
+    "goldCost": 90000000
+   },
+   {
+    "tier": "巨匠",
+    "goldCost": 200000000
+   },
+   {
+    "tier": "大师",
+    "goldCost": "——"
+   }
+  ],
+  "subLevels": [
+   "入门",
+   "初级",
+   "中级",
+   "高级",
+   "顶级",
+   "世界级"
+  ]
+ }
+}
