@@ -701,6 +701,7 @@ class SkillTab extends StatelessWidget {
                   style: TextStyle(fontSize: 14, color: kDanger)),
               onTap: () {
                 c.skills.remove(s);
+                app.clampAll(c);
                 app.touch();
                 Navigator.pop(ctx);
               },

@@ -295,7 +295,7 @@ class SettingsPage extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ).whenComplete(controller.dispose);
   }
 }
 

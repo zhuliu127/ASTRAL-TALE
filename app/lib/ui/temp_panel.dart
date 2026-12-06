@@ -432,7 +432,7 @@ class AttrBuffCard extends StatelessWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => Padding(
           padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -522,6 +522,9 @@ class AttrBuffCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      nameCtrl.dispose();
+      deltaCtrl.dispose();
+    });
   }
 }

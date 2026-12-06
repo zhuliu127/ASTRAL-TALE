@@ -56,7 +56,7 @@ Future<void> showImportCharacterSheet(BuildContext context) async {
     ),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -189,5 +189,5 @@ Future<void> showImportCharacterSheet(BuildContext context) async {
         ),
       ),
     ),
-  );
+  ).whenComplete(controller.dispose);
 }

@@ -624,7 +624,8 @@ class _MaterialEditSheetState extends State<_MaterialEditSheet> {
                       m.type = _type;
                       m.level = _level;
                       m.qty = _qty;
-                      m.value = int.tryParse(_value.text.trim()) ?? 0;
+                      final v = int.tryParse(_value.text.trim()) ?? 0;
+                      m.value = v < 0 ? 0 : v;
                       widget.onSave(m);
                       Navigator.pop(context);
                     },

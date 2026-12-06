@@ -253,7 +253,7 @@ class StateCard extends StatelessWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => Padding(
           padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -381,7 +381,11 @@ class StateCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      nameCtrl.dispose();
+      maxCtrl.dispose();
+      stepCtrl.dispose();
+    });
   }
 
   void _editState(
@@ -401,7 +405,7 @@ class StateCard extends StatelessWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => Padding(
           padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -488,6 +492,10 @@ class StateCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      nameCtrl.dispose();
+      maxCtrl.dispose();
+      stepCtrl.dispose();
+    });
   }
 }
