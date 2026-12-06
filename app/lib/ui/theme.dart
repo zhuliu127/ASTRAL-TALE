@@ -824,12 +824,6 @@ class PaneTitle extends StatelessWidget {
     final c = color ?? kGold;
     return Row(
       children: [
-        SizedBox(
-          width: 17,
-          height: 17,
-          child: CustomPaint(painter: _FlourishPainter(c)),
-        ),
-        const SizedBox(width: 6),
         Text(
           text,
           style: displayStyle(12.5, color: c, letterSpacing: 2.2),
@@ -864,56 +858,6 @@ class PaneTitle extends StatelessWidget {
       ],
     );
   }
-}
-
-/// 标题前的烫金花体纹样：一枚菱形主珠 + 两侧对称卷叶钩，古籍边框风。
-class _FlourishPainter extends CustomPainter {
-  final Color color;
-  _FlourishPainter(this.color);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    final cx = w / 2, cy = h / 2;
-    final p = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.15
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    // 中央菱形主珠（实心小菱形）
-    final dia = Path()
-      ..moveTo(cx, cy - 3.1)
-      ..lineTo(cx + 3.1, cy)
-      ..lineTo(cx, cy + 3.1)
-      ..lineTo(cx - 3.1, cy)
-      ..close();
-    canvas.drawPath(
-        dia, Paint()..color = color..style = PaintingStyle.fill);
-    canvas.drawPath(dia, p);
-
-    // 左右对称卷叶钩
-    for (final dir in [-1.0, 1.0]) {
-      final hook = Path()
-        ..moveTo(cx + dir * 3.6, cy)
-        ..cubicTo(
-          cx + dir * (w * 0.30), cy - h * 0.26,
-          cx + dir * (w * 0.46), cy + h * 0.10,
-          cx + dir * (w * 0.46), cy - h * 0.02,
-        );
-      canvas.drawPath(hook, p);
-      // 钩尖的小卷
-      canvas.drawCircle(
-        Offset(cx + dir * (w * 0.46), cy - h * 0.02),
-        1.15,
-        p,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _FlourishPainter old) => old.color != color;
 }
 
 Widget _diamond(Color color, double size) {
