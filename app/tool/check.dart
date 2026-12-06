@@ -1,5 +1,7 @@
 // ignore_for_file: avoid_print
 // 金标准校验：dart run tool/check.dart
+import 'dart:io';
+
 import 'package:fu_card/rules/seed.dart';
 import 'package:fu_card/rules/derive.dart';
 import 'package:fu_card/rules/models.dart';
@@ -10,7 +12,7 @@ import 'package:fu_card/rules/damage.dart';
 var failed = 0;
 
 void expect(String label, Object actual, Object expected) {
-  final ok = '$actual' == '$expected';
+  final ok = actual == expected;
   if (!ok) failed++;
   print('${ok ? 'OK  ' : 'FAIL'} $label = $actual${ok ? '' : ' (期望 $expected)'}');
 }
@@ -104,5 +106,9 @@ void main() {
   expect('非伤害招式',
       calcDamage(c: kane, skill: magic, move: shield, rolls: [7, 9]) == null, true);
 
-  print(failed == 0 ? '\n全部通过' : '\n失败 $failed 项');
+  if (failed > 0) {
+    print('\n失败 $failed 项');
+    exit(1);
+  }
+  print('\n全部通过');
 }

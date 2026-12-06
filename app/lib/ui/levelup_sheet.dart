@@ -40,7 +40,11 @@ class _LevelUpSheetState extends State<_LevelUpSheet> {
     super.initState();
     _refill = AppState.instance.refillOnLevelUp;
     final list = [...widget.character.classes]..sort((a, b) => b.level - a.level);
-    _className = list.isEmpty ? kClassDb.first.name : list.first.name;
+    // 默认选等级最高、且未精通（<10 级）的职业；全部精通时退回列表首个
+    final available = list.where((e) => e.level < 10).toList();
+    _className = available.isNotEmpty
+        ? available.first.name
+        : (list.isEmpty ? kClassDb.first.name : list.first.name);
   }
 
   ClassData get _cls => classData(_className ?? '') ?? kClassDb.first;
@@ -409,20 +413,36 @@ class _LevelUpSheetState extends State<_LevelUpSheet> {
 
   void _confirm() {
     final app = AppState.instance;
+    final character = widget.character;
+    // 守卫：选中的职业已精通（10 级）时不允许再升，避免升到 11 级
+    final existing =
+        character.classes.where((e) => e.name == _cls.name).toList();
+    if (existing.isNotEmpty && existing.first.level >= 10) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('该职业已精通（10 级），请选择其他职业')),
+      );
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    final outcome = levelUp(widget.character, _cls.name, refill: _refill);
+    final outcome = levelUp(character, _cls.name, refill: _refill);
     final s = _pickedSkill;
-    if (s != null) _applySkill(widget.character, _cls, s, _pickedSpell);
-    app.clampAll(widget.character);
+    if (s != null) _applySkill(character, _cls, s, _pickedSpell);
+    app.clampAll(character);
+    // 勾选了回满时，在学会技能（可能提高上限）之后按最终上限回满
+    if (_refill) {
+      final nd = derive(character);
+      character.hpCur = nd.hpMax;
+      character.mpCur = nd.mpMax;
+    }
     app.touch();
     navigator.pop();
-    final rest = pendingLevels(widget.character);
+    final rest = pendingLevels(character);
     messenger.showSnackBar(
       SnackBar(
         content: Text(
           '已升至 Lv ${outcome.newLevel}'
-          '（HP ${outcome.hpMaxBefore}→${derive(widget.character).hpMax}）'
+          '（HP ${outcome.hpMaxBefore}→${derive(character).hpMax}）'
           '${s != null ? ' · 学会「${s.name}」' : ''}'
           '${outcome.rankUp ? ' · 品阶提升至${outcome.newRank}' : ''}'
           '${rest > 0 ? ' · 还可升 $rest 级' : ''}',

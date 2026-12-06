@@ -36,6 +36,9 @@ class AppState extends ChangeNotifier {
 
   File? _file;
 
+  /// 串行化所有写入，避免并发 save 交错写坏文件
+  Future<void> _saveChain = Future<void>.value();
+
   Character? get current {
     if (characters.isEmpty) return null;
     final id = currentId;
@@ -61,25 +64,45 @@ class AppState extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    var needsSave = false;
     try {
       final dir = await getApplicationSupportDirectory();
       _file = File('${dir.path}/fu_characters.json');
       if (await _file!.exists()) {
         final raw = await _file!.readAsString();
-        final data = jsonDecode(raw) as Map<String, dynamic>;
-        final list = (data['characters'] as List?) ?? [];
-        characters
-          ..clear()
-          ..addAll(list.map((e) => Character.fromJson(e as Map<String, dynamic>)));
-        currentId = data['currentId'] as String?;
-        refillOnLevelUp = data['refillOnLevelUp'] as bool? ?? true;
-        final dark = data['darkMode'] as bool? ?? true;
-        darkMode.value = dark;
-        applyDarkMode(dark);
-        final version = (data['schemaVersion'] as num?)?.toInt() ?? 1;
-        if (version < 5) {
-          // v5：导入用户 2026-11-08 的备份（整体替换角色数据，含装备/素材/技能/流水）
-          _loadBackup();
+        Map<String, dynamic>? data;
+        try {
+          data = jsonDecode(raw) as Map<String, dynamic>;
+        } catch (e) {
+          // 解析失败：绝不覆盖原文件，改名留档后再回退内置备份
+          debugPrint('load parse failed: $e');
+          await _quarantine(_file!, 'corrupt');
+          toast = '存档文件损坏，已另存为备份（.corrupt-*.bak）';
+          needsSave = true;
+          data = null;
+        }
+        if (data != null) {
+          final list = (data['characters'] as List?) ?? [];
+          // 先完整解析到临时表，任一元素出错整体放弃，避免半加载
+          final loadedChars = <Character>[];
+          for (final e in list) {
+            loadedChars.add(Character.fromJson(e as Map<String, dynamic>));
+          }
+          characters
+            ..clear()
+            ..addAll(loadedChars);
+          currentId = data['currentId'] as String?;
+          refillOnLevelUp = data['refillOnLevelUp'] as bool? ?? true;
+          final dark = data['darkMode'] as bool? ?? true;
+          darkMode.value = dark;
+          applyDarkMode(dark);
+          final version = (data['schemaVersion'] as num?)?.toInt() ?? 1;
+          if (version < 5) {
+            // 旧版本：先备份原文件，保留已加载数据（字段级兼容由 fromJson 处理），
+            // 不再整体替换成内置演示数据（那是会丢用户数据的旧行为）
+            await _quarantine(_file!, 'pre-v5');
+            needsSave = true;
+          }
         }
       }
     } catch (e) {
@@ -87,11 +110,24 @@ class AppState extends ChangeNotifier {
     }
     if (characters.isEmpty) {
       _loadBackup();
+      needsSave = true;
     }
     currentId ??= current?.id;
     loaded = true;
     notifyListeners();
-    await save();
+    if (needsSave) await save();
+  }
+
+  /// 把当前存档文件改名留档（不删除），用于解析失败/旧版本迁移前的保护
+  Future<void> _quarantine(File f, String reason) async {
+    try {
+      if (!await f.exists()) return;
+      final ts = DateTime.now().millisecondsSinceEpoch;
+      await f.rename('${f.path}.$reason-$ts.bak');
+      _file = File(f.path); // 指向原路径（此时已不存在，后续写入会重建）
+    } catch (e) {
+      debugPrint('quarantine failed: $e');
+    }
   }
 
   /// 读内置备份（lib/rules/backup_data.dart）
@@ -100,9 +136,13 @@ class AppState extends ChangeNotifier {
       final data = jsonDecode(kBackupJson) as Map<String, dynamic>;
       final list = (data['characters'] as List?) ?? [];
       if (list.isEmpty) return;
+      final loadedChars = <Character>[];
+      for (final e in list) {
+        loadedChars.add(Character.fromJson(e as Map<String, dynamic>));
+      }
       characters
         ..clear()
-        ..addAll(list.map((e) => Character.fromJson(e as Map<String, dynamic>)));
+        ..addAll(loadedChars);
       refillOnLevelUp = data['refillOnLevelUp'] as bool? ?? true;
       currentId = characters.firstWhere(
         (e) => e.isDefault,
@@ -113,20 +153,38 @@ class AppState extends ChangeNotifier {
     }
   }
 
-  Future<void> save() async {
-    if (testMode) return;
+  Future<void> save() {
+    if (testMode) return Future<void>.value();
+    // 串行化：每个写入排队，避免并发写交错损坏文件
+    _saveChain = _saveChain.then((_) => _saveNow()).catchError((Object e) {
+      debugPrint('save failed: $e');
+    });
+    return _saveChain;
+  }
+
+  Future<void> _saveNow() async {
     try {
       if (_file == null) {
         final dir = await getApplicationSupportDirectory();
         _file = File('${dir.path}/fu_characters.json');
       }
-      await _file!.writeAsString(jsonEncode({
+      final target = _file!;
+      final json = jsonEncode({
         'schemaVersion': 5,
         'currentId': currentId,
         'refillOnLevelUp': refillOnLevelUp,
         'darkMode': darkMode.value,
         'characters': characters.map((e) => e.toJson()).toList(),
-      }));
+      });
+      // 原子写：先写临时文件并 flush，成功后再替换目标；保留一份上次的正常副本
+      final tmp = File('${target.path}.tmp');
+      await tmp.writeAsString(json, flush: true);
+      if (await target.exists()) {
+        try {
+          await target.copy('${target.path}.bak');
+        } catch (_) {}
+      }
+      await tmp.rename(target.path);
     } catch (e) {
       debugPrint('save failed: $e');
     }
@@ -149,6 +207,7 @@ class AppState extends ChangeNotifier {
   // ---------- 角色管理 ----------
 
   void setCurrent(String id) {
+    if (!characters.any((e) => e.id == id)) return;
     currentId = id;
     touch();
   }
@@ -234,6 +293,14 @@ class AppState extends ChangeNotifier {
 
   /// 返回被截断后的实际变化量
   int applyDelta(Character c, String target, int delta, {String note = ''}) {
+    final changed = _applyDeltaCore(c, target, delta, note: note);
+    if (changed != 0) touch();
+    return changed;
+  }
+
+  /// 仅做数值变动与流水，不通知/不落盘（供需要多次改动合并成一次保存的场景）
+  int _applyDeltaCore(Character c, String target, int delta,
+      {String note = ''}) {
     final before = valueOf(c, target);
     final max = maxOf(c, target);
     var after = before + delta;
@@ -251,7 +318,6 @@ class AppState extends ChangeNotifier {
       after: after,
       note: note,
     ));
-    touch();
     return after - before;
   }
 
@@ -273,8 +339,10 @@ class AppState extends ChangeNotifier {
       return '物资点不足';
     }
     final potion = target == 'hp' ? '血药' : '蓝药';
-    applyDelta(c, 'supply', -supplyCost, note: '$potion −$supplyCost 物资点');
-    applyDelta(c, target, amount, note: '$potion +$amount $label');
+    // 扣物资与回血在内存中一次完成，只落盘一次（避免中途被杀导致"只扣不回"）
+    _applyDeltaCore(c, 'supply', -supplyCost, note: '$potion −$supplyCost 物资点');
+    _applyDeltaCore(c, target, amount, note: '$potion +$amount $label');
+    touch();
     return null;
   }
 
@@ -357,10 +425,7 @@ class AppState extends ChangeNotifier {
 
   /// 按消耗扣资源（技能用），不足时返回 false
   bool spend(Character c, String target, int amount, String note) {
-    if (amount <= 0) {
-      applyDelta(c, target, 0, note: note);
-      return true;
-    }
+    if (amount <= 0) return true;
     if (valueOf(c, target) < amount) return false;
     applyDelta(c, target, -amount, note: note);
     return true;
@@ -456,9 +521,14 @@ class AppState extends ChangeNotifier {
       final data = jsonDecode(raw) as Map<String, dynamic>;
       final list = (data['characters'] as List?) ?? [];
       if (list.isEmpty) return -1;
+      // 先完整解析到临时表，任一元素出错则整体放弃，避免半导入
+      final loadedChars = <Character>[];
+      for (final e in list) {
+        loadedChars.add(Character.fromJson(e as Map<String, dynamic>));
+      }
       characters
         ..clear()
-        ..addAll(list.map((e) => Character.fromJson(e as Map<String, dynamic>)));
+        ..addAll(loadedChars);
       refillOnLevelUp = data['refillOnLevelUp'] as bool? ?? true;
       if (!characters.any((e) => e.isDefault)) characters.first.isDefault = true;
       currentId = characters.firstWhere((e) => e.isDefault).id;

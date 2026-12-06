@@ -401,6 +401,10 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
     required ValueChanged<T> onChanged,
     String Function(T)? label,
   }) {
+    // 兜底：value 不在 items 里时（如导入角色属性为 11、职业名不在名单）
+    // 用第一个合法值，避免 DropdownButton 断言崩溃
+    final safeValue =
+        items.contains(value) ? value : (items.isEmpty ? null : items.first);
     return Container(
       height: 42,
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -410,7 +414,7 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
-          value: value,
+          value: safeValue,
           isExpanded: true,
           isDense: true,
           borderRadius: BorderRadius.circular(10),
@@ -614,7 +618,7 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
             flex: 3,
             child: _select<String>(
               value: kClassNameList.contains(e.name) ? e.name : kClassNameList.first,
-              items: kClassNames,
+              items: kClassNameList,
               onChanged: (v) => setState(() => e.name = v),
             ),
           ),
@@ -785,7 +789,12 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
         ..avatarBase64 = _avatarBase64
         ..gold = gold;
       app.clampAll(c);
-      if (_isDefault) app.setDefault(c.id);
+      if (_isDefault) {
+        app.setDefault(c.id);
+      } else if (c.isDefault) {
+        // 用户把"设为默认角色"关掉：显式取消默认，否则保存后又变回默认
+        c.isDefault = false;
+      }
       app.touch();
     } else {
       final c = Character(

@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'classes.dart';
+
 String newId() {
   final r = Random();
   return '${DateTime.now().microsecondsSinceEpoch}-${r.nextInt(9999)}';
@@ -108,11 +110,9 @@ class LogEntry {
       );
 }
 
-const List<String> kClassNames = [
-  '奥灵使', '拟兽使', '暗刃骑士', '元素使', '熵术士',
-  '狂怒斗士', '守护者', '博学家', '游说家', '浪客',
-  '神射手', '御魂使', '造物使', '旅人', '武器大师',
-];
+/// 职业名单唯一来源是 classes.dart 的 [kClassNameList]（含“巡圣骑士”）。
+/// 这里保留旧名以兼容既有引用，避免两处名单漂移导致下拉框崩溃。
+const List<String> kClassNames = kClassNameList;
 
 /// 负面状态（眩晕、动摇、中毒、虚弱…），满值可自动触发一次并清零
 class StatusEffect {

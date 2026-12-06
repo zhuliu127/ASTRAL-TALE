@@ -55,7 +55,7 @@ Future<ClassData?> pickClass(
                 final used = taken.contains(cd.name);
                 return InkWell(
                   borderRadius: BorderRadius.circular(12),
-                  onTap: () => Navigator.pop(ctx, cd),
+                  onTap: used ? null : () => Navigator.pop(ctx, cd),
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(

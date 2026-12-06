@@ -27,20 +27,35 @@ class _RootPageState extends State<RootPage> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    AppState.instance.addListener(_onAppChanged);
+  }
+
+  @override
+  void dispose() {
+    AppState.instance.removeListener(_onAppChanged);
+    super.dispose();
+  }
+
+  /// 在监听回调里消费一次性提示并弹 SnackBar（不再在 build 中修改全局状态）
+  void _onAppChanged() {
+    final tip = AppState.instance.takeToast();
+    if (tip == null || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tip), duration: const Duration(seconds: 3)),
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final app = AppState.instance;
     return AnimatedBuilder(
       animation: app,
       builder: (context, _) {
-        final tip = app.takeToast();
-        if (tip != null) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(tip), duration: const Duration(seconds: 3)),
-            );
-          });
-        }
         if (!app.loaded) {
           return Scaffold(
             backgroundColor: kBg,

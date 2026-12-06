@@ -38,25 +38,59 @@ const String kGithubOwner = 'zhuliu127';
 const String kGithubRepo = 'ASTRAL-TALE';
 
 /// 当前版本（无运行时插件时的兜底显示值）。
-const String kAppVersion = '1.16.0';
+const String kAppVersion = '1.17.0';
 
 /// 去掉 'v' 前缀并逐段比较；返回 >0 表示 a 比 b 新。
+/// 支持 semver 预发布：`1.17.0-rc1` < `1.17.0`（正式版更新），
+/// 同时兼容 `+build` 元数据（忽略）。
 int _compareVersions(String a, String b) {
-  List<int> parse(String s) {
-    final core = s.trim().replaceFirst(RegExp(r'^[vV]'), '').split('+').first;
-    return core
+  ({List<int> core, List<String> pre}) parse(String raw) {
+    var s = raw.trim().replaceFirst(RegExp(r'^[vV]'), '').split('+').first;
+    var pre = '';
+    final dash = s.indexOf('-');
+    if (dash >= 0) {
+      pre = s.substring(dash + 1);
+      s = s.substring(0, dash);
+    }
+    final core = s
         .split('.')
         .map((e) => int.tryParse(e.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0)
         .toList();
+    final preIds = pre.isEmpty ? <String>[] : pre.split('.');
+    return (core: core, pre: preIds);
   }
 
-  final pa = parse(a);
-  final pb = parse(b);
-  final n = pa.length > pb.length ? pa.length : pb.length;
+  final a1 = parse(a);
+  final b1 = parse(b);
+  final n = a1.core.length > b1.core.length ? a1.core.length : b1.core.length;
   for (var i = 0; i < n; i++) {
-    final x = i < pa.length ? pa[i] : 0;
-    final y = i < pb.length ? pb[i] : 0;
+    final x = i < a1.core.length ? a1.core[i] : 0;
+    final y = i < b1.core.length ? b1.core[i] : 0;
     if (x != y) return x - y;
+  }
+
+  // 核心号相同：比较预发布标识。无预发布 > 有预发布（正式版高于同号预发布）。
+  final pa = a1.pre;
+  final pb = b1.pre;
+  if (pa.isEmpty && pb.isEmpty) return 0;
+  if (pa.isEmpty) return 1;
+  if (pb.isEmpty) return -1;
+  final m = pa.length > pb.length ? pa.length : pb.length;
+  for (var i = 0; i < m; i++) {
+    if (i >= pa.length) return -1;
+    if (i >= pb.length) return 1;
+    final xi = int.tryParse(pa[i]);
+    final yi = int.tryParse(pb[i]);
+    if (xi != null && yi != null) {
+      if (xi != yi) return xi - yi;
+    } else if (xi != null) {
+      return -1; // 数字标识 < 字母标识（semver 规则）
+    } else if (yi != null) {
+      return 1;
+    } else {
+      final c = pa[i].compareTo(pb[i]);
+      if (c != 0) return c;
+    }
   }
   return 0;
 }

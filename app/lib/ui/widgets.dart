@@ -208,13 +208,14 @@ Future<int?> promptNumber(
   String hint = '',
   int? initial,
   List<int> quick = const [],
-}) {
+}) async {
   final controller = TextEditingController(
     text: initial == null ? '' : '$initial',
   );
-  return showDialog<int>(
-    context: context,
-    builder: (ctx) => AlertDialog(
+  try {
+    return await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
       title: Text(title, style: displayStyle(15.5, letterSpacing: 1)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -270,7 +271,10 @@ Future<int?> promptNumber(
         ),
       ],
     ),
-  );
+    );
+  } finally {
+    controller.dispose();
+  }
 }
 
 /// 通用下拉（避免 DropdownButtonFormField 的版本差异）
@@ -281,7 +285,13 @@ Widget ddField<T>({
   String? label,
   String Function(T)? display,
 }) {
-  final safeValue = items.contains(value) ? value : items.first;
+  // value 不在 items 中时把它补进列表（下拉显示真实值，而不是静默变成第一项）；
+  // items 为空也能安全渲染，不抛 StateError。
+  final effective = (items.isEmpty || items.contains(value))
+      ? items
+      : <T>[value, ...items];
+  final safeValue =
+      effective.isEmpty ? null : (effective.contains(value) ? value : effective.first);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -314,7 +324,7 @@ Widget ddField<T>({
             borderRadius: BorderRadius.circular(10),
             icon:  Icon(Icons.expand_more, size: 18, color: kGold),
             style:  TextStyle(fontSize: 13.5, color: kInk),
-            items: items
+            items: effective
                 .map((e) => DropdownMenuItem<T>(
                       value: e,
                       child: Text(display?.call(e) ?? '$e'),

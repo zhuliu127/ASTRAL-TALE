@@ -24,8 +24,12 @@ class TempStatusBar extends StatelessWidget {
       animation: app,
       builder: (context, _) {
         final c = character;
-        final activeStates = c.states.where((s) => s.value > 0).toList();
-        final activeBuffs = c.states.where((s) => s.isBuff).toList();
+        // 增益与减益互斥：都只取数值>0 的；buff 只出现在 activeBuffs，
+        // 避免同一条 buff 被两个集合重复渲染（旧 bug：列表里显示两遍）
+        final activeBuffs =
+            c.states.where((s) => s.isBuff && s.value > 0).toList();
+        final activeStates =
+            c.states.where((s) => !s.isBuff && s.value > 0).toList();
         final attrs = c.attrBuffs;
         final empty = activeStates.isEmpty && activeBuffs.isEmpty && attrs.isEmpty;
 

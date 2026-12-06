@@ -101,7 +101,8 @@ List<BonusTerm> parseAttrBonus(String raw) {
 /// [sides] 为属性骰面数（如 6 → d6）；[bonus] 为加成表达式。
 AttrBonusRoll rollAttr(String key, int sides, String bonus) {
   final rnd = Random();
-  final base = rnd.nextInt(sides) + 1;
+  final safeSides = sides <= 0 ? 1 : sides;
+  final base = rnd.nextInt(safeSides) + 1;
   final bonusDice = <int>[];
   var flat = 0;
   for (final t in parseAttrBonus(bonus)) {

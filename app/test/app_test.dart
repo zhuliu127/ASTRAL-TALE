@@ -453,6 +453,32 @@ MP：70
     expect(derive(c).mpMax, 55);
   });
 
+  test('职业名单一致（kClassNames 与 kClassNameList 同集）', () {
+    expect(kClassNames.toSet(), kClassNameList.toSet());
+    expect(kClassNames.contains('巡圣骑士'), isTrue);
+  });
+
+  testWidgets('导入保留合法 HP=0 / MP=0，且缺省系别为「电」', (tester) async {
+    const text = '''星命物语 · 角色导入
+名称：零血角色
+--- 属性 ---
+敏捷：8
+洞察：8
+力量：8
+意志：8
+--- 资源 ---
+HP：0
+MP：0
+--- 职业 ---
+守护者：3''';
+    final r = parseCharacterText(text);
+    expect(r.ok, isTrue, reason: r.errors.join(','));
+    final c = r.character!;
+    expect(c.hpCur, 0);
+    expect(c.mpCur, 0);
+    expect(c.element, '电');
+  });
+
   testWidgets('导入缺少名称时报错', (tester) async {
     final r = parseCharacterText('--- 职业 ---\n元素使：5');
     expect(r.ok, isFalse);

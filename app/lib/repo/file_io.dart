@@ -64,6 +64,11 @@ Future<String?> saveJsonFile({
   return '下载/星命物语/$name.json';
 }
 
+/// 去掉可能存在的 UTF-8 BOM（Windows 记事本保存的 UTF-8 文本会带 BOM，
+/// 直接 jsonDecode 会因开头的 U+FEFF 抛 FormatException）
+String stripBom(String s) =>
+    s.isNotEmpty && s.codeUnitAt(0) == 0xFEFF ? s.substring(1) : s;
+
 /// 弹出系统文件选择器，让用户选择一个 JSON / 文本备份文件并读取其内容。
 /// 返回文件文本（utf-8），取消或读取失败返回 null。
 ///
@@ -82,12 +87,12 @@ Future<String?> pickJsonText() async {
   // 优先读字节（对 SAF / 云盘最稳），失败再回退 path
   try {
     final data = await f.readAsBytes();
-    return utf8.decode(data, allowMalformed: true);
+    return stripBom(utf8.decode(data, allowMalformed: true));
   } catch (_) {
     final p = f.path;
     if (p != null) {
       try {
-        return await File(p).readAsString();
+        return stripBom(await File(p).readAsString());
       } catch (_) {
         return null;
       }

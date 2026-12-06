@@ -1,5 +1,9 @@
 import 'derive.dart';
 import 'models.dart';
+import 'xp_table.dart';
+
+/// 单职业等级上限
+const int kMaxClassLevel = 10;
 
 class LevelUpOutcome {
   final String className;
@@ -42,11 +46,31 @@ LevelUpOutcome levelUp(Character c, String className, {bool refill = true}) {
   final need = before.expToNext;
   final oldLevel = before.totalLevel;
 
-  var target = c.classes.where((e) => e.name == className).toList();
-  if (target.isEmpty) {
+  final existing = c.classes.where((e) => e.name == className).toList();
+  final capped = existing.isNotEmpty && existing.first.level >= kMaxClassLevel;
+  final atTotalCap = oldLevel >= kMaxLevel;
+  if (capped || atTotalCap || c.expInLevel < need) {
+    // 无法升级（职业已精通 / 总等级到顶 / 经验不足）：不消耗、不改动
+    return LevelUpOutcome(
+      className: className,
+      oldLevel: oldLevel,
+      newLevel: oldLevel,
+      hpMaxBefore: before.hpMax,
+      hpMaxAfter: before.hpMax,
+      mpMaxBefore: before.mpMax,
+      mpMaxAfter: before.mpMax,
+      oldRank: before.rank,
+      newRank: before.rank,
+      expConsumed: 0,
+      expLeft: c.expInLevel,
+      refilledTo: -1,
+    );
+  }
+
+  if (existing.isEmpty) {
     c.classes.add(ClassLevel(className, 1));
   } else {
-    target.first.level += 1;
+    existing.first.level += 1;
   }
 
   c.expInLevel -= need;

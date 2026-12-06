@@ -828,7 +828,10 @@ class BattlePage extends StatelessWidget {
           content: Text('经验已够，可升 ${pendingLevels(c)} 级'),
           action: SnackBarAction(
             label: '去升级',
-            onPressed: () => showLevelUpSheet(context, c),
+            onPressed: () {
+              if (!context.mounted) return;
+              showLevelUpSheet(context, c);
+            },
           ),
         ),
       );

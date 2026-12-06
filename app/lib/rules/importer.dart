@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'classes.dart';
 import 'models.dart';
+import 'xp_table.dart';
 
 class ImportResult {
   final Character? character;
@@ -68,7 +69,11 @@ ImportResult parseCharacterText(String raw) {
         if (kv != null) {
           final lv = int.tryParse(kv.$2);
           if (lv != null && lv > 0) {
-            classes.add(ClassLevel(kv.$1, lv.clamp(1, 10)));
+            // 不静默截断等级（截断会丢失导入数据的真实强度）；超 10 级仅提示核对
+            if (lv > 10) {
+              warnings.add('职业「${kv.$1}」等级 $lv 超过 10，请核对');
+            }
+            classes.add(ClassLevel(kv.$1, lv));
           } else {
             warnings.add('职业「${kv.$1}」等级无法识别，已跳过');
           }
@@ -163,14 +168,17 @@ ImportResult parseCharacterText(String raw) {
   int num(String key, int fallback) {
     final v = base[key];
     if (v == null) return fallback;
-    return int.tryParse(v.replaceAll(RegExp(r'[^0-9-]'), '')) ?? fallback;
+    // 取第一个带符号整数（"55/60" 取 55；全角负号按负号处理），避免拼成 5560
+    final norm = v.replaceAll('−', '-').replaceAll('－', '-');
+    final m = RegExp(r'-?\d+').firstMatch(norm);
+    return m == null ? fallback : (int.tryParse(m.group(0)!) ?? fallback);
   }
 
   final c = Character(
     id: newId(),
     name: name,
     player: base['玩家'] ?? '',
-    element: (base['系别'] ?? base['属性'] ?? '暗').trim(),
+    element: (base['系别'] ?? base['属性'] ?? '电').trim(),
     classes: classes,
     dex: num('敏捷', 8),
     ins: num('洞察', 8),
@@ -200,8 +208,9 @@ ImportResult parseCharacterText(String raw) {
   c.supplyCur = num('物资点', 0);
   c.fateCur = num('物语点', 0);
 
-  if (c.hpCur == 0) c.hpCur = 55;
-  if (c.mpCur == 0) c.mpCur = 85;
+  // 仅在完全没有 HP/MP 字段时才用默认值；合法的 0 血/0 蓝保持原样（濒死角色）
+  if (base['HP'] == null) c.hpCur = 55;
+  if (base['MP'] == null) c.mpCur = 85;
 
   final isDefault = (base['默认角色'] ?? base['默认'] ?? '').contains('是');
   if (isDefault) c.isDefault = true;
@@ -226,14 +235,7 @@ SkillEntry makeSkillEntryFromDb(
   );
 }
 
-int expToNextOf(int level) {
-  const table = {
-    5: 10, 6: 20, 7: 40, 8: 80, 9: 150, 10: 200, 11: 400, 12: 700,
-    13: 1100, 14: 1600, 15: 2200, 16: 2900, 17: 3700, 18: 4600, 19: 6000,
-    20: 7500,
-  };
-  return table[level] ?? 0;
-}
+int expToNextOf(int level) => kExpToNext[level] ?? 0;
 
 (String, String)? _splitKV(String line) {
   final idx = line.indexOf(RegExp(r'[:：]'));

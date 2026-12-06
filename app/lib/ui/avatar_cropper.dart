@@ -19,6 +19,7 @@ class AvatarCropperPage extends StatefulWidget {
 
 class _AvatarCropperPageState extends State<AvatarCropperPage> {
   ui.Image? _image;
+  ui.Codec? _codec;
   bool _ready = false;
 
   // 取景框边长（正方形视口）
@@ -42,12 +43,23 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
 
   Future<void> _decode() async {
     final codec = await ui.instantiateImageCodec(widget.sourceBytes);
+    _codec = codec;
     final frame = await codec.getNextFrame();
-    if (!mounted) return;
+    if (!mounted) {
+      frame.image.dispose();
+      return;
+    }
     setState(() {
       _image = frame.image;
       _ready = true;
     });
+  }
+
+  @override
+  void dispose() {
+    _image?.dispose();
+    _codec?.dispose();
+    super.dispose();
   }
 
   void _initLayout(double box) {

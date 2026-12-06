@@ -911,6 +911,7 @@ class _SkillEditSheetState extends State<_SkillEditSheet> {
   Widget _moveEditor(int i) {
     final m = _moves[i];
     return Container(
+      key: ObjectKey(m),
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
