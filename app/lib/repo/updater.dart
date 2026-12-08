@@ -38,7 +38,7 @@ const String kGithubOwner = 'zhuliu127';
 const String kGithubRepo = 'ASTRAL-TALE';
 
 /// 当前版本（无运行时插件时的兜底显示值）。
-const String kAppVersion = '1.17.0';
+const String kAppVersion = '1.17.3';
 
 /// 去掉 'v' 前缀并逐段比较；返回 >0 表示 a 比 b 新。
 /// 支持 semver 预发布：`1.17.0-rc1` < `1.17.0`（正式版更新），
@@ -121,7 +121,8 @@ Future<UpdateInfo> checkForUpdate(String currentVersion) async {
   // 优先 arm64 包，其次任意 .apk
   Map<String, dynamic>? chosen;
   for (final a in assets) {
-    final m = a as Map<String, dynamic>;
+    if (a is! Map) continue;
+    final m = Map<String, dynamic>.from(a);
     final n = (m['name'] as String?) ?? '';
     if (n.toLowerCase().contains('arm64') && n.toLowerCase().endsWith('.apk')) {
       chosen = m;
@@ -130,7 +131,8 @@ Future<UpdateInfo> checkForUpdate(String currentVersion) async {
   }
   if (chosen == null) {
     for (final a in assets) {
-      final m = a as Map<String, dynamic>;
+      if (a is! Map) continue;
+      final m = Map<String, dynamic>.from(a);
       final n = (m['name'] as String?) ?? '';
       if (n.toLowerCase().endsWith('.apk')) {
         chosen = m;
@@ -158,8 +160,8 @@ Future<UpdateInfo> checkForUpdate(String currentVersion) async {
 
 /// 用系统浏览器打开链接（下载 APK 或 Release 页）。
 Future<bool> openUpdateUrl(String url) async {
-  final uri = Uri.parse(url);
   try {
+    final uri = Uri.parse(url);
     return await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {
     return false;

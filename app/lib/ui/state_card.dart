@@ -212,21 +212,11 @@ class StateCard extends StatelessWidget {
               leading: const Icon(Icons.check_circle_outline, size: 20),
               title: const Text('解除该状态', style: TextStyle(fontSize: 14)),
               onTap: () {
-                app.setStateValue(c, st, 0);
+                app.removeState(c, st);
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('已解除「${st.name}」')),
                 );
-              },
-            ),
-            ListTile(
-              leading:  Icon(Icons.delete_outline,
-                  size: 20, color: kDanger),
-              title:  Text('从状态栏移除',
-                  style: TextStyle(fontSize: 14, color: kDanger)),
-              onTap: () {
-                app.removeState(c, st);
-                Navigator.pop(ctx);
               },
             ),
             const SizedBox(height: 8),
@@ -362,11 +352,20 @@ class StateCard extends StatelessWidget {
                         onPressed: () {
                           final n = nameCtrl.text.trim();
                           if (n.isEmpty) return;
+                          final mx = int.tryParse(maxCtrl.text.trim()) ?? 100;
+                          if (mx <= 0) {
+                            ScaffoldMessenger.of(ctx).showSnackBar(
+                              const SnackBar(content: Text('上限必须大于 0')),
+                            );
+                            return;
+                          }
+                          final stp =
+                              (int.tryParse(stepCtrl.text.trim()) ?? 10).clamp(1, mx);
                           app.addState(
                             c,
                             n,
-                            max: int.tryParse(maxCtrl.text.trim()) ?? 100,
-                            step: int.tryParse(stepCtrl.text.trim()) ?? 10,
+                            max: mx,
+                            step: stp,
                             kind: kind,
                           );
                           Navigator.pop(ctx);
@@ -474,9 +473,19 @@ class StateCard extends StatelessWidget {
                       child: FilledButton(
                         onPressed: () {
                           final n = nameCtrl.text.trim();
+                          final mx = int.tryParse(maxCtrl.text.trim()) ?? st.max;
+                          if (mx <= 0) {
+                            ScaffoldMessenger.of(ctx).showSnackBar(
+                              const SnackBar(content: Text('上限必须大于 0')),
+                            );
+                            return;
+                          }
                           st.name = n.isEmpty ? st.name : n;
-                          st.max = int.tryParse(maxCtrl.text.trim()) ?? st.max;
-                          st.step = int.tryParse(stepCtrl.text.trim()) ?? st.step;
+                          st.max = mx;
+                          st.step =
+                              (int.tryParse(stepCtrl.text.trim()) ?? st.step)
+                                  .clamp(1, mx);
+                          if (st.value > st.max) st.value = st.max;
                           st.autoClear = autoClear;
                           app.clampAll(c);
                           app.touch();

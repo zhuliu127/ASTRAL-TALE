@@ -426,6 +426,13 @@ class _LevelUpSheetState extends State<_LevelUpSheet> {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final outcome = levelUp(character, _cls.name, refill: _refill);
+    // 真正升级才允许学技能；经验不足/已达总上限时 levelUp 是空操作，不能白送技能
+    if (outcome.newLevel <= outcome.oldLevel) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('经验不足或已达等级上限，未升级')),
+      );
+      return;
+    }
     final s = _pickedSkill;
     if (s != null) _applySkill(character, _cls, s, _pickedSpell);
     app.clampAll(character);

@@ -119,7 +119,8 @@ DamageResult? calcDamage({
   if (!weaponAtk && moveFlat == 0) return null;
   if (weaponAtk && weaponFlat == 0 && moveFlat == 0) return null;
 
-  // 普通攻击只吃武器基础伤害（高值+15），不叠加「附加低值+N」
+  // 既有规则（并有测试锁定）：法术伤害吃武器「附加低值+N」（低值 + N）；
+  // 普通攻击只吃武器基础伤害（高值+15），不叠加附加低值
   final lowFlat =
       (weapon == null || weaponAtk) ? 0 : weaponLowFlatOf(weapon.traits);
 

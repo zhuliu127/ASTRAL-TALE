@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:file_saver/file_saver.dart';
+import 'package:flutter/foundation.dart';
 
 /// 时间邮票，例如 20261112-091100
 String timeStamp([DateTime? now]) {
@@ -53,15 +53,28 @@ Future<String?> saveJsonFile({
   } catch (_) {
     saved = null;
   }
-  saved ??= await FileSaver.instance.saveAs(
-    name: name,
-    bytes: bytes,
-    fileExtension: 'json',
-    mimeType: MimeType.json,
-    dialogTitle: '保存角色卡备份',
-  );
+  saved ??= await _saveAsSafe(name, bytes);
   if (saved == null) return null;
+  // 返回插件给出的真实路径；拿不到具体路径时只给目录/文件名描述
+  final real = saved.trim();
+  if (real.isEmpty) return '下载/星命物语/$name.json';
+  if (real.contains('/') || real.contains('\\')) return real;
   return '下载/星命物语/$name.json';
+}
+
+Future<String?> _saveAsSafe(String name, Uint8List bytes) async {
+  try {
+    return await FileSaver.instance.saveAs(
+      name: name,
+      bytes: bytes,
+      fileExtension: 'json',
+      mimeType: MimeType.json,
+      dialogTitle: '保存角色卡备份',
+    );
+  } catch (e) {
+    debugPrint('saveAs failed: $e');
+    return null;
+  }
 }
 
 /// 去掉可能存在的 UTF-8 BOM（Windows 记事本保存的 UTF-8 文本会带 BOM，
@@ -76,11 +89,12 @@ String stripBom(String s) =>
 /// 文件提供者（如某些网盘、下载管理器）把 .json 报成 application/octet-stream，
 /// 会被 MIME 过滤挡掉，导致「看不到文件」。改为 [FileType.any] 让所有文件都
 /// 可见，再按内容在应用内校验，规避该问题。
-Future<String?> pickJsonText() async {
+Future<String?> pickJsonText({void Function(String message)? onError}) async {
   final PlatformFile? f;
   try {
     f = await FilePicker.pickFile(type: FileType.any);
-  } catch (_) {
+  } catch (e) {
+    onError?.call('无法打开文件选择器：$e');
     return null;
   }
   if (f == null) return null;
@@ -93,10 +107,12 @@ Future<String?> pickJsonText() async {
     if (p != null) {
       try {
         return stripBom(await File(p).readAsString());
-      } catch (_) {
+      } catch (e) {
+        onError?.call('读取文件失败：$e');
         return null;
       }
     }
+    onError?.call('无法读取所选文件（没有可访问路径）');
     return null;
   }
 }

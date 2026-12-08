@@ -234,7 +234,7 @@ class SkillTab extends StatelessWidget {
   }
 
   String _passiveLine(SkillEntry s) {
-    final lv = s.entryLevel <= 0 ? 1 : s.entryLevel;
+    final lv = s.entryLevel <= 0 ? 0 : s.entryLevel;
     final parts = <String>[];
     if (s.hpPerLv != 0) parts.add('HP上限 +${s.hpPerLv * lv}');
     if (s.mpPerLv != 0) parts.add('MP上限 +${s.mpPerLv * lv}');
@@ -727,6 +727,8 @@ class SkillTab extends StatelessWidget {
         isNew: s == null,
         onSave: (v) {
           if (s == null) c.skills.add(v);
+          // 技能等级/被动变化会改变上限，保存后重新夹紧当前值
+          app.clampAll(c);
           app.touch();
         },
       ),
@@ -888,9 +890,10 @@ class _SkillEditSheetState extends State<_SkillEditSheet> {
                       onPressed: () {
                         final m = widget.entry;
                         m.entry = _name.text.trim().isEmpty ? '技能' : _name.text.trim();
-                        if (m.entryLevel < 1) m.entryLevel = 1;
                         m.className = _className;
-                        m.entryLevel = int.tryParse(_level.text.trim()) ?? 1;
+                        // 等级夹在 0..10：0 视为未学（无被动、不占 SP），负数/超大值一律纠正
+                        final parsed = int.tryParse(_level.text.trim()) ?? 1;
+                        m.entryLevel = parsed.clamp(0, 10);
                         m.checkAttr = _attrs.toList();
                         m.resistBy = _resist.text.trim().isEmpty ? '魔防' : _resist.text.trim();
                         m.moves = _moves.where((e) => e.name.trim().isNotEmpty).toList();

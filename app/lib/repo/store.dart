@@ -65,6 +65,9 @@ class AppState extends ChangeNotifier {
       return;
     }
     var needsSave = false;
+    // 文件存在且成功解析（即使角色列表为空）时置 true；用于区分「用户清空了角色」
+    // 与「首次启动/文件损坏」——前者不应自动补回内置演示数据
+    var hadData = false;
     try {
       final dir = await getApplicationSupportDirectory();
       _file = File('${dir.path}/fu_characters.json');
@@ -83,32 +86,42 @@ class AppState extends ChangeNotifier {
         }
         if (data != null) {
           final list = (data['characters'] as List?) ?? [];
-          // 先完整解析到临时表，任一元素出错整体放弃，避免半加载
-          final loadedChars = <Character>[];
-          for (final e in list) {
-            loadedChars.add(Character.fromJson(e as Map<String, dynamic>));
-          }
-          characters
-            ..clear()
-            ..addAll(loadedChars);
-          currentId = data['currentId'] as String?;
-          refillOnLevelUp = data['refillOnLevelUp'] as bool? ?? true;
-          final dark = data['darkMode'] as bool? ?? true;
-          darkMode.value = dark;
-          applyDarkMode(dark);
-          final version = (data['schemaVersion'] as num?)?.toInt() ?? 1;
-          if (version < 5) {
-            // 旧版本：先备份原文件，保留已加载数据（字段级兼容由 fromJson 处理），
-            // 不再整体替换成内置演示数据（那是会丢用户数据的旧行为）
-            await _quarantine(_file!, 'pre-v5');
-            needsSave = true;
+          try {
+            // 先完整解析到临时表，任一元素/字段类型出错整体放弃，避免半加载
+            final loadedChars = <Character>[];
+            for (final e in list) {
+              loadedChars.add(Character.fromJson(e as Map<String, dynamic>));
+            }
+            characters
+              ..clear()
+              ..addAll(loadedChars);
+            currentId = data['currentId'] as String?;
+            refillOnLevelUp = data['refillOnLevelUp'] as bool? ?? true;
+            final dark = data['darkMode'] as bool? ?? true;
+            darkMode.value = dark;
+            applyDarkMode(dark);
+            final version = (data['schemaVersion'] as num?)?.toInt() ?? 1;
+            if (version < 5) {
+              // 旧版本：复制一份原文件留档（不破坏原文件），随后原子写入 v5。
+              // 先拷贝后写，任何时刻原始数据都还在，不会出现“主文件缺失”窗口。
+              await _archiveCopy(_file!, 'pre-v5');
+              needsSave = true;
+            }
+            hadData = true;
+          } catch (e) {
+            // 字段/元素类型不符（合法 JSON 但内容损坏）：隔离原文件，绝不覆盖用户数据
+            debugPrint('load item failed: $e');
+            await _quarantine(_file!, 'corrupt');
+            toast = '存档内容损坏，已另存为备份（.corrupt-*.bak）';
+            characters.clear();
+            currentId = null;
           }
         }
       }
     } catch (e) {
       debugPrint('load failed: $e');
     }
-    if (characters.isEmpty) {
+    if (characters.isEmpty && !hadData) {
       _loadBackup();
       needsSave = true;
     }
@@ -127,6 +140,17 @@ class AppState extends ChangeNotifier {
       _file = File(f.path); // 指向原路径（此时已不存在，后续写入会重建）
     } catch (e) {
       debugPrint('quarantine failed: $e');
+    }
+  }
+
+  /// 复制一份当前存档留档（保留原文件；用于旧版本迁移等非破坏性场景）
+  Future<void> _archiveCopy(File f, String reason) async {
+    try {
+      if (!await f.exists()) return;
+      final ts = DateTime.now().millisecondsSinceEpoch;
+      await f.copy('${f.path}.$reason-$ts.bak');
+    } catch (e) {
+      debugPrint('archive copy failed: $e');
     }
   }
 
@@ -367,6 +391,12 @@ class AppState extends ChangeNotifier {
 
   /// 状态数值增减；满值时按 autoClear 触发一次并清零
   int applyStateDelta(Character c, StatusEffect st, int delta) {
+    // 防御脏数据：上限/步进非正时视为不可用状态，直接归零，避免每次加值都误触发
+    if (st.max <= 0) {
+      st.value = 0;
+      touch();
+      return 0;
+    }
     final before = st.value;
     var after = before + delta;
     var triggered = false;
@@ -413,13 +443,19 @@ class AppState extends ChangeNotifier {
   }
 
   void setAttrBuffDelta(Character c, AttrBuff b, int delta) {
+    // 归零的加成没有意义，直接移除，避免残留无效条目
+    if (delta == 0) {
+      removeAttrBuff(c, b);
+      return;
+    }
     b.delta = delta;
     clampAll(c);
     touch();
   }
 
   void setStateValue(Character c, StatusEffect st, int v) {
-    st.value = v < 0 ? 0 : (v > st.max ? st.max : v);
+    final max = st.max <= 0 ? 0 : st.max;
+    st.value = v < 0 ? 0 : (v > max ? max : v);
     touch();
   }
 

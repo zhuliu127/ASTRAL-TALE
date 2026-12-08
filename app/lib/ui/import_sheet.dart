@@ -94,7 +94,14 @@ Future<void> showImportCharacterSheet(BuildContext context) async {
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.folder_open_outlined, size: 17),
                 onPressed: () async {
-                  final text = await pickJsonText();
+                  final text = await pickJsonText(
+                    onError: (m) {
+                      if (ctx.mounted) {
+                        ScaffoldMessenger.of(ctx)
+                            .showSnackBar(SnackBar(content: Text(m)));
+                      }
+                    },
+                  );
                   if (text != null && ctx.mounted) {
                     controller.text = text;
                   }

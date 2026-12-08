@@ -68,7 +68,10 @@ class Derived {
 /// 村规：5 级时等级修正为 5，此后每级 +5。
 int levelGrowth(int level) => math.max(0, (level - 4)) * 5;
 
-int expToNextForLevel(int level) => kExpToNext[level] ?? 0;
+int expToNextForLevel(int level) {
+  if (level < 0) return 0;
+  return kExpToNext[level] ?? 0;
+}
 
 String rankForLevel(int level) {
   for (final b in kRankBands) {
@@ -80,10 +83,10 @@ String rankForLevel(int level) {
   return kRankBands.last[0] as String;
 }
 
-int skillLevelOf(SkillEntry s) => s.entryLevel <= 0 ? 1 : s.entryLevel;
+int skillLevelOf(SkillEntry s) => s.entryLevel <= 0 ? 0 : s.entryLevel;
 
 Derived derive(Character c) {
-  final lv = c.totalLevel;
+  final lv = c.totalLevel.clamp(0, kMaxLevel);
   final growth = levelGrowth(lv);
 
   var classHp = 0, classMp = 0, classSupply = 0;

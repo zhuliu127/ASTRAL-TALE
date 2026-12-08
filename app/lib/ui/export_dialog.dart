@@ -58,7 +58,7 @@ Future<void> showExportDialog({
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: saved == null
-                          ? const Text('已取消保存')
+                          ? const Text('保存失败或已取消')
                           : Text('已保存：$saved'),
                       duration: const Duration(seconds: 5),
                     ),

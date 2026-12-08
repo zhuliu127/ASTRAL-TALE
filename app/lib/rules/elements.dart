@@ -8,7 +8,7 @@ class ElementInfo {
 }
 
 const List<ElementInfo> kElementsInfo = [
-  ElementInfo('冰', ['龙', '暗'], ['光', '暗']),
+  ElementInfo('冰', ['龙', '暗'], ['光']),
   ElementInfo('龙', ['all（+10%）'], ['冰']),
   ElementInfo('光', ['冰', '暗', '草', '恶魔'], ['幻化', '暗']),
   ElementInfo('幻化', ['光', '暗'], ['美食']),

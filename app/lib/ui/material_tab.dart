@@ -141,8 +141,10 @@ class MaterialTab extends StatelessWidget {
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () {
-                if (m.qty > 0) m.qty -= 1;
-                app.touch();
+                if (m.qty > 0) {
+                  m.qty -= 1;
+                  app.touch();
+                }
               },
               icon: const Icon(Icons.remove_circle_outline, size: 20),
             ),
@@ -369,7 +371,17 @@ class MaterialTab extends StatelessWidget {
                   return InkWell(
                     borderRadius: BorderRadius.circular(12),
                     onTap: () {
-                      final exist = c.materials.where((m) => m.name == t.name).toList();
+                      // 只有名称+属性+等级+部位+类型+价值全相同才视为同一素材，
+                      // 否则同名不同属性会被错误合并、丢属性
+                      final exist = c.materials
+                          .where((m) =>
+                              m.name == t.name &&
+                              m.element == t.element &&
+                              m.level == t.level &&
+                              m.part == t.part &&
+                              m.type == t.type &&
+                              m.value == t.value)
+                          .toList();
                       if (exist.isNotEmpty) {
                         exist.first.qty += 1;
                       } else {

@@ -42,7 +42,7 @@ class RosterPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 for (final c in list) ...[
-                  _card(context, app, c),
+                  KeyedSubtree(key: ValueKey(c.id), child: _card(context, app, c)),
                   const SizedBox(height: 10),
                 ],
               ],

@@ -143,6 +143,14 @@ class EquipmentTab extends StatelessWidget {
                   return InkWell(
                     borderRadius: BorderRadius.circular(12),
                     onTap: () {
+                      // 同一部位同名装备只允许一件，避免重复堆叠属性
+                      if (c.equipment
+                          .any((e) => e.slot == slot && e.name == t.name)) {
+                        ScaffoldMessenger.of(ctx).showSnackBar(
+                          SnackBar(content: Text('该部位已有「${t.name}」，不再重复添加')),
+                        );
+                        return;
+                      }
                       final item = EquipItem(
                         slot: slot,
                         name: t.name,
@@ -440,7 +448,7 @@ class _EquipEditSheetState extends State<_EquipEditSheet> {
     _damage = TextEditingController(text: e.damage);
     _traits = TextEditingController(text: e.traits.join('、'));
     _other = TextEditingController(text: e.other);
-    _slot = kSlots.contains(e.slot) ? e.slot : kSlots.last;
+    _slot = e.slot.isEmpty ? kSlots.last : e.slot;
     _type = e.type.isEmpty ? '武器' : e.type;
     _attrs = {...e.checkAttr};
     _defMod = e.defMod;

@@ -503,7 +503,12 @@ class AttrBuffCard extends StatelessWidget {
                       child: FilledButton(
                         onPressed: () {
                           final v = int.tryParse(deltaCtrl.text.trim()) ?? 0;
-                          if (v == 0) return;
+                          if (v == 0) {
+                            ScaffoldMessenger.of(ctx).showSnackBar(
+                              const SnackBar(content: Text('请输入非 0 的加成数值')),
+                            );
+                            return;
+                          }
                           app.addAttrBuff(
                             c,
                             nameCtrl.text.trim().isEmpty ? '临时加成' : nameCtrl.text.trim(),

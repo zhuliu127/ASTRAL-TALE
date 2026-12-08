@@ -48,10 +48,10 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
     _player = TextEditingController(text: c?.player ?? '');
     _gold = TextEditingController(text: '${c?.gold ?? 0}');
     _element = c?.element ?? '电';
-    _dex = c?.dex ?? 8;
-    _ins = c?.ins ?? 8;
-    _mig = c?.mig ?? 8;
-    _wil = c?.wil ?? 8;
+    _dex = (c?.dex ?? 8).clamp(1, 10);
+    _ins = (c?.ins ?? 8).clamp(1, 10);
+    _mig = (c?.mig ?? 8).clamp(1, 10);
+    _wil = (c?.wil ?? 8).clamp(1, 10);
     final ab = c?.attrBonus ?? {};
     _dexBonus = TextEditingController(text: ab['dex'] ?? '');
     _insBonus = TextEditingController(text: ab['ins'] ?? '');
@@ -765,6 +765,11 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
       return;
     }
     if (_classes.isEmpty) return;
+    // 属性只允许 1..10，防止导入/手改的越界值被原样写回
+    _dex = _dex.clamp(1, 10);
+    _ins = _ins.clamp(1, 10);
+    _mig = _mig.clamp(1, 10);
+    _wil = _wil.clamp(1, 10);
     final gold = int.tryParse(_gold.text.trim()) ?? 0;
 
     if (isEdit) {
@@ -792,8 +797,18 @@ class _CharacterFormPageState extends State<CharacterFormPage> {
       if (_isDefault) {
         app.setDefault(c.id);
       } else if (c.isDefault) {
-        // 用户把"设为默认角色"关掉：显式取消默认，否则保存后又变回默认
-        c.isDefault = false;
+        // 用户把"设为默认角色"关掉：确保至少保留一个默认角色，避免无默认
+        final others =
+            app.characters.where((x) => x.id != c.id).toList();
+        if (others.isEmpty) {
+          c.isDefault = true; // 唯一角色必须保持默认
+          _isDefault = true;
+        } else {
+          c.isDefault = false;
+          if (!others.any((x) => x.isDefault)) {
+            others.first.isDefault = true;
+          }
+        }
       }
       app.touch();
     } else {

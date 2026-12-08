@@ -67,13 +67,14 @@ ImportResult parseCharacterText(String raw) {
       case 'class':
         final kv = _splitKV(line);
         if (kv != null) {
-          final lv = int.tryParse(kv.$2);
+          final lv = parseLooseInt(kv.$2);
           if (lv != null && lv > 0) {
-            // 不静默截断等级（截断会丢失导入数据的真实强度）；超 10 级仅提示核对
+            // 等级超过 10 视为脏数据，按 10 级计入（避免总等级/上限被无限放大）
+            final capped = lv > 10 ? 10 : lv;
             if (lv > 10) {
-              warnings.add('职业「${kv.$1}」等级 $lv 超过 10，请核对');
+              warnings.add('职业「${kv.$1}」等级 $lv 超过 10，已按 10 级计入');
             }
-            classes.add(ClassLevel(kv.$1, lv));
+            classes.add(ClassLevel(kv.$1, capped));
           } else {
             warnings.add('职业「${kv.$1}」等级无法识别，已跳过');
           }
@@ -168,10 +169,7 @@ ImportResult parseCharacterText(String raw) {
   int num(String key, int fallback) {
     final v = base[key];
     if (v == null) return fallback;
-    // 取第一个带符号整数（"55/60" 取 55；全角负号按负号处理），避免拼成 5560
-    final norm = v.replaceAll('−', '-').replaceAll('－', '-');
-    final m = RegExp(r'-?\d+').firstMatch(norm);
-    return m == null ? fallback : (int.tryParse(m.group(0)!) ?? fallback);
+    return parseLooseInt(v) ?? fallback;
   }
 
   final c = Character(
@@ -195,7 +193,7 @@ ImportResult parseCharacterText(String raw) {
   );
 
   // 资源与上限
-  final level = c.totalLevel;
+  final level = c.totalLevel.clamp(0, kMaxLevel);
   c.expInLevel = num('经验', 0);
   c.expTotal = 0;
   for (var l = 5; l < level; l++) {
@@ -236,6 +234,19 @@ SkillEntry makeSkillEntryFromDb(
 }
 
 int expToNextOf(int level) => kExpToNext[level] ?? 0;
+
+/// 宽松整数解析：处理全角负号、千分位逗号，取第一个带符号整数
+/// （"1,270" → 1270；"55/60" → 55；"−3" → -3）。
+int? parseLooseInt(String s) {
+  final norm = s
+      .replaceAll('−', '-')
+      .replaceAll('－', '-')
+      .replaceAll(',', '')
+      .replaceAll('，', '');
+  final m = RegExp(r'-?\d+').firstMatch(norm);
+  if (m == null) return null;
+  return int.tryParse(m.group(0)!);
+}
 
 (String, String)? _splitKV(String line) {
   final idx = line.indexOf(RegExp(r'[:：]'));

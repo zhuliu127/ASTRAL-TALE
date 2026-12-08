@@ -21,6 +21,7 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
   ui.Image? _image;
   ui.Codec? _codec;
   bool _ready = false;
+  String? _error;
 
   // 取景框边长（正方形视口）
   double _box = 0;
@@ -42,17 +43,24 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
   }
 
   Future<void> _decode() async {
-    final codec = await ui.instantiateImageCodec(widget.sourceBytes);
-    _codec = codec;
-    final frame = await codec.getNextFrame();
-    if (!mounted) {
-      frame.image.dispose();
-      return;
+    try {
+      final codec = await ui.instantiateImageCodec(widget.sourceBytes);
+      _codec = codec;
+      final frame = await codec.getNextFrame();
+      if (!mounted) {
+        frame.image.dispose();
+        return;
+      }
+      setState(() {
+        _image?.dispose();
+        _image = frame.image;
+        _ready = true;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = '图片解析失败：$e');
     }
-    setState(() {
-      _image = frame.image;
-      _ready = true;
-    });
   }
 
   @override
@@ -139,11 +147,22 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
     final src = Rect.fromLTWH(sx, sy, sw, sh);
     canvas.drawImageRect(img, src, dst, Paint()..filterQuality = FilterQuality.high);
     final pic = recorder.endRecording();
-    final out = await pic.toImage(outSize, outSize);
-    final bd = await out.toByteData(format: ui.ImageByteFormat.png);
-    if (bd == null) return;
-    final b64 = base64Encode(bd.buffer.asUint8List());
-    if (mounted) Navigator.pop(context, b64);
+    ui.Image? out;
+    try {
+      out = await pic.toImage(outSize, outSize);
+      final bd = await out.toByteData(format: ui.ImageByteFormat.png);
+      if (bd == null) return;
+      final b64 = base64Encode(bd.buffer.asUint8List());
+      if (mounted) Navigator.pop(context, b64);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('裁剪失败：$e')));
+      }
+    } finally {
+      out?.dispose();
+      pic.dispose();
+    }
   }
 
   @override
@@ -193,7 +212,27 @@ class _AvatarCropperPageState extends State<AvatarCropperPage> {
                       child: _ready && _box == side
                           ? _buildViewport()
                           : Center(
-                              child: CircularProgressIndicator(color: kGold),
+                              child: _error != null
+                                  ? Padding(
+                                      padding: const EdgeInsets.all(20),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(_error!,
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                  color: Colors.white70,
+                                                  fontSize: 12.5)),
+                                          const SizedBox(height: 12),
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.pop(context),
+                                            child: const Text('返回'),
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                  : CircularProgressIndicator(color: kGold),
                             ),
                     ),
                   );
@@ -249,7 +288,16 @@ Future<String?> pickAndCropAvatar(BuildContext context) async {
     return null;
   }
   if (file == null) return null;
-  final bytes = await file.readAsBytes();
+  final Uint8List bytes;
+  try {
+    bytes = await file.readAsBytes();
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('读取图片失败：$e')));
+    }
+    return null;
+  }
   if (!context.mounted) return null;
   final b64 = await Navigator.push<String>(
     context,
